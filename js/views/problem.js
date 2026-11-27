@@ -123,9 +123,12 @@ export function problemView(id) {
   let lastTick = Date.now();
   const interval = setInterval(() => {
     const now = Date.now();
-    const dt = Math.min((now - lastTick) / 1000, 5); // a sleeping tab does not count as work
+    // Wall-clock time, so the timer keeps running while you work on paper with the tab in the
+    // background (browsers slow background timers to as little as one tick a minute). The cap
+    // stops a closed laptop from counting as an hour of work.
+    const dt = Math.min((now - lastTick) / 1000, 90);
     lastTick = now;
-    if (s.phase !== 'work' || s.paused || document.hidden) return;
+    if (s.phase !== 'work' || s.paused) return;
     s.elapsed += dt;
     paintTimer();
     if (Math.floor(s.elapsed) % 5 === 0) saveSession(id, s);
