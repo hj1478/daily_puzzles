@@ -11,7 +11,7 @@
     "Keep 5, 6, 7 and 8 (average \\(6.5\\)); otherwise reroll for \\(4.5\\). Each case has probability \\(1/2\\)."
   ],
   "answer": {
-    "text": "\\$5.50",
+    "text": "$5.50",
     "value": "11/2"
   },
   "solution": "Work backwards. If you reroll, you get the average face, \\(4.5\\). So keep the first roll exactly when it beats \\(4.5\\), that is on 5, 6, 7 or 8.\n\nWith probability \\(1/2\\) the first roll is one of 5 to 8, worth \\(6.5\\) on average. With probability \\(1/2\\) you reroll and get \\(4.5\\) on average.\n\nValue: \\(\\tfrac12(6.5) + \\tfrac12(4.5) = 5.5\\).",
