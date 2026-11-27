@@ -1,0 +1,20 @@
+{
+  "id": "bet-01-eight-sided-reroll",
+  "title": "One free reroll",
+  "category": "betting",
+  "template": "backward-induction",
+  "difficulty": 1,
+  "statement": "You roll a fair 8-sided die with faces 1 to 8 and are offered its face value in dollars. You may accept, or decline and roll once more, in which case you must take the second roll.\n\nYou are risk neutral. What is the game worth to you?",
+  "hints": [
+    "Start from the end. What is the second roll worth on its own?",
+    "The second roll is worth \\(4.5\\). So after the first roll, which faces should you keep?",
+    "Keep 5, 6, 7 and 8 (average \\(6.5\\)); otherwise reroll for \\(4.5\\). Each case has probability \\(1/2\\)."
+  ],
+  "answer": {
+    "text": "\\$5.50",
+    "value": "11/2"
+  },
+  "solution": "Work backwards. If you reroll, you get the average face, \\(4.5\\). So keep the first roll exactly when it beats \\(4.5\\), that is on 5, 6, 7 or 8.\n\nWith probability \\(1/2\\) the first roll is one of 5 to 8, worth \\(6.5\\) on average. With probability \\(1/2\\) you reroll and get \\(4.5\\) on average.\n\nValue: \\(\\tfrac12(6.5) + \\tfrac12(4.5) = 5.5\\).",
+  "cue": "You face a sequence of take-it-or-continue choices with a known last step. Value the last step first; each earlier step keeps anything above the continuation value.",
+  "verify": "verify/bet-01-eight-sided-reroll.py"
+}

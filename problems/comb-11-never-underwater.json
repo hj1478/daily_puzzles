@@ -1,0 +1,20 @@
+{
+  "id": "comb-11-never-underwater",
+  "title": "Twelve trades, never underwater",
+  "category": "combinatorics",
+  "template": "reflection-principle",
+  "difficulty": 3,
+  "statement": "A strategy makes 12 trades. Each trade makes \\(+1\\) or loses \\(1\\), and in total there are exactly 7 winners and 5 losers.\n\nIn how many of the possible orders of the 12 results does the running P&L never go below zero?",
+  "hints": [
+    "Count all \\(\\binom{12}{5}\\) orders, then subtract the bad ones: those whose running total reaches \\(-1\\) at some point.",
+    "Take a bad sequence and look at the first moment the running total hits \\(-1\\). Flip every result up to and including that moment (wins become losses and losses become wins). What kind of sequence do you get?",
+    "The flip is a bijection between bad sequences and all sequences with 8 winners and 4 losers. So the count is \\(\\binom{12}{5} - \\binom{12}{4}\\)."
+  ],
+  "answer": {
+    "text": "\\(\\binom{12}{5} - \\binom{12}{4} = 792 - 495 = 297\\)",
+    "value": 297
+  },
+  "solution": "There are \\(\\binom{12}{5} = 792\\) orders in all. Call an order *bad* if the running total ever reaches \\(-1\\).\n\nTake a bad order and find the first time the total equals \\(-1\\). Up to that point it contains one more loser than winners. Swap winners and losers in that initial stretch: the stretch now has one more winner than losers, so the whole sequence has \\(7 + 1 = 8\\) winners and \\(5 - 1 = 4\\) losers. Conversely, any sequence with 8 winners and 4 losers must reach \\(+1\\) at some first time, and flipping its start back gives a bad order. The map is a bijection, so there are \\(\\binom{12}{4} = 495\\) bad orders.\n\nGood orders: \\(792 - 495 = 297\\). (This is the ballot count \\(\\frac{a - b + 1}{a + 1}\\binom{a+b}{b}\\) with \\(a = 7\\), \\(b = 5\\).)",
+  "cue": "A \\(\\pm 1\\) path with fixed endpoints must *stay on one side of a barrier*. Count the paths that touch the barrier by reflecting the part before the first touch.",
+  "verify": "verify/comb-11-never-underwater.py"
+}

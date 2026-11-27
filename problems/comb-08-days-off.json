@@ -1,0 +1,20 @@
+{
+  "id": "comb-08-days-off",
+  "title": "Days off with no two in a row",
+  "category": "combinatorics",
+  "template": "gap-method",
+  "difficulty": 2,
+  "statement": "A trader must choose 4 days off from a run of 15 consecutive trading days. No two days off may be on consecutive days.\n\nIn how many ways can the days off be chosen?",
+  "hints": [
+    "Choosing the days directly makes the 'not consecutive' rule awkward. Try laying out the working days first.",
+    "There are 11 working days. Put them in a row. Where can a day off go relative to them?",
+    "11 working days create 12 gaps (including both ends). Each gap can hold at most one day off. Choose 4 gaps."
+  ],
+  "answer": {
+    "text": "\\(\\binom{12}{4} = 495\\)",
+    "value": 495
+  },
+  "solution": "Lay out the 11 working days in a row. They create 12 gaps: one before the first, one after the last, and 10 in between. A valid schedule puts each day off into a different gap, and every choice of 4 different gaps gives a valid schedule. So the answer is \\(\\binom{12}{4} = 495\\).\n\nEquivalently: from a valid choice \\(a_1 < a_2 < a_3 < a_4\\), subtract \\(0, 1, 2, 3\\) to get 4 distinct numbers in \\(1..12\\) with no restriction.",
+  "cue": "Objects must be chosen or arranged so that certain ones are *not adjacent*. Place the unrestricted objects first and drop the restricted ones into the gaps.",
+  "verify": "verify/comb-08-days-off.py"
+}

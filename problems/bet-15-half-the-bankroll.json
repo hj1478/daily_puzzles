@@ -1,0 +1,24 @@
+{
+  "id": "bet-15-half-the-bankroll",
+  "title": "Half the bankroll, every time",
+  "category": "betting",
+  "template": "kelly",
+  "difficulty": 3,
+  "statement": "A fair coin is flipped repeatedly. Before each flip you may stake any part of your bankroll: on heads you win twice your stake, on tails you lose the stake.\n\nA trader notes that each dollar staked has an expected profit of 50 cents and decides to stake half of the current bankroll on every flip.\n\n(a) What is the long-run growth rate of the bankroll per flip under this policy, measured as the average of \\(\\ln(\\text{bankroll after} / \\text{bankroll before})\\)?\n\n(b) Which fixed fraction maximizes that growth rate, and what growth rate does it give?",
+  "hints": [
+    "The bankroll multiplies by a random factor each flip. Over many flips, a product of factors is governed by the average of their logarithms, not by their average.",
+    "Staking a fraction \\(f\\) multiplies the bankroll by \\(1 + 2f\\) on heads and \\(1 - f\\) on tails. The growth rate is \\(g(f) = \\tfrac12 \\ln(1 + 2f) + \\tfrac12 \\ln(1 - f)\\).",
+    "\\(g(\\tfrac12) = \\tfrac12 \\ln 2 + \\tfrac12 \\ln \\tfrac12\\). For (b), set \\(g'(f) = 0\\): \\(\\frac{2}{1 + 2f} = \\frac{1}{1 - f}\\)."
+  ],
+  "answer": {
+    "text": "(a) Exactly zero. (b) Stake \\(1/4\\) of the bankroll, for a growth rate of \\(\\tfrac12 \\ln\\tfrac98 \\approx 0.0589\\) per flip.",
+    "value": {
+      "growth_at_half": 0,
+      "kelly_fraction": "1/4",
+      "growth_at_kelly": 0.05889151782819172
+    }
+  },
+  "solution": "Staking a fraction \\(f\\) multiplies the bankroll by \\(1 + 2f\\) on heads and by \\(1 - f\\) on tails. After many flips about half are heads, so the bankroll behaves like \\(e^{n\\,g(f)}\\) with\n\n\\[ g(f) = \\tfrac12 \\ln(1 + 2f) + \\tfrac12 \\ln(1 - f). \\]\n\n(a) \\(g(\\tfrac12) = \\tfrac12 \\ln 2 + \\tfrac12 \\ln \\tfrac12 = 0\\). The bankroll doubles or halves with equal probability: it goes nowhere in the long run, even though every bet has a large positive expectation.\n\n(b) \\(g'(f) = \\frac{1}{1 + 2f} - \\frac{1}{2(1 - f)} = 0\\) gives \\(2(1 - f) = 1 + 2f\\), so \\(f = \\tfrac14\\). This matches the Kelly formula \\(f = \\frac{bp - q}{b} = \\frac{2 \\cdot \\frac12 - \\frac12}{2}\\). The growth rate is \\(g(\\tfrac14) = \\tfrac12 \\ln\\!\\left(\\tfrac32 \\cdot \\tfrac34\\right) = \\tfrac12 \\ln \\tfrac98 \\approx 0.0589\\).\n\nStaking twice the Kelly fraction brings the growth rate back to about zero. Here it is exactly zero.",
+  "cue": "The same favourable bet is repeated and the stake is a *fraction of wealth*. Outcomes multiply, so maximize the expected logarithm, not the expected value.",
+  "verify": "verify/bet-15-half-the-bankroll.py"
+}

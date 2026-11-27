@@ -1,0 +1,20 @@
+{
+  "id": "prob-01-close-pairs",
+  "title": "Close pairs in a shuffled row",
+  "category": "probability",
+  "template": "linearity-of-expectation",
+  "difficulty": 1,
+  "statement": "Forty cards numbered 1 to 40 are shuffled and dealt face up in a row. Call two cards that sit next to each other in the row a *close pair* if their numbers differ by exactly 1.\n\nWhat is the expected number of close pairs?",
+  "hints": [
+    "You are asked for an expectation, not a distribution. Do you need to know how the close pairs interact?",
+    "Write the count as a sum of 39 indicator variables, one for each pair of neighbouring positions.",
+    "For one fixed pair of neighbouring positions, the two cards are a uniformly random pair out of \\(\\binom{40}{2} = 780\\). Exactly 39 of those pairs are consecutive numbers."
+  ],
+  "answer": {
+    "text": "\\(39/20 = 1.95\\)",
+    "value": "39/20"
+  },
+  "solution": "Let \\(I_k = 1\\) if the cards in positions \\(k\\) and \\(k+1\\) differ by 1, for \\(k = 1, \\dots, 39\\). The number of close pairs is \\(\\sum_k I_k\\), so its expectation is \\(\\sum_k P(I_k = 1)\\).\n\nThe two cards in a fixed pair of neighbouring positions are a uniformly random unordered pair of distinct numbers. There are \\(\\binom{40}{2} = 780\\) such pairs and 39 of them are consecutive, so \\(P(I_k = 1) = 39/780 = 1/20\\).\n\nHence the expectation is \\(39 \\cdot \\tfrac{1}{20} = \\tfrac{39}{20}\\). The indicators are dependent, and that never entered the calculation.",
+  "cue": "The question asks for the expected *number* of occurrences of a local pattern in a random arrangement. A count is a sum of indicators, and expectation ignores their dependence.",
+  "verify": "verify/prob-01-close-pairs.py"
+}

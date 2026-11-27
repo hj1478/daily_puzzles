@@ -1,0 +1,22 @@
+{
+  "id": "est-06-hash-collisions",
+  "title": "First hash collision",
+  "category": "estimation",
+  "template": "birthday-collision",
+  "difficulty": 2,
+  "statement": "A cache keys its objects with a hash that takes one of \\(10^6\\) values, uniformly at random and independently for each object.\n\nRoughly how many objects can you insert before the chance that some two of them share a hash value reaches 50%?",
+  "hints": [
+    "The answer is far below \\(10^6\\). What grows quickly as you add objects?",
+    "With \\(n\\) objects there are about \\(n^2/2\\) pairs, each colliding with probability \\(10^{-6}\\). The chance of no collision is roughly \\(\\exp(-n^2 / (2N))\\).",
+    "Set \\(n^2/(2N) = \\ln 2\\), so \\(n \\approx \\sqrt{2 \\ln 2 \\cdot N} \\approx 1.18\\sqrt{N}\\)."
+  ],
+  "answer": {
+    "text": "About 1,180 objects (the exact threshold is 1,178).",
+    "value": 1178,
+    "estimate": 1177,
+    "accept": 0.05
+  },
+  "solution": "With \\(n\\) objects there are \\(\\binom{n}{2} \\approx n^2/2\\) pairs, and each pair collides with probability \\(1/N\\) where \\(N = 10^6\\). Collisions are rare and nearly independent, so\n\n\\[ P(\\text{no collision}) \\approx \\exp\\!\\left(-\\frac{n^2}{2N}\\right). \\]\n\nSetting this to \\(1/2\\) gives \\(n \\approx \\sqrt{2 \\ln 2 \\cdot N} = 1.177 \\times 1000 \\approx 1177\\). The exact product \\(\\prod_{k<n}(1 - k/N)\\) first drops below \\(1/2\\) at \\(n = 1178\\).\n\nThe thing to remember is the scale: collisions start at about \\(\\sqrt{N}\\), not at \\(N\\).",
+  "cue": "The event is 'some two out of many items coincide'. The number of *pairs* grows like \\(n^2\\), so the threshold sits near \\(\\sqrt{N}\\).",
+  "verify": "verify/est-06-hash-collisions.py"
+}

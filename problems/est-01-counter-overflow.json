@@ -1,0 +1,22 @@
+{
+  "id": "est-01-counter-overflow",
+  "title": "When does the counter overflow?",
+  "category": "estimation",
+  "template": "powers-and-logs",
+  "difficulty": 1,
+  "statement": "A 64-bit unsigned counter starts at zero and is incremented one billion times per second.\n\nWithout a calculator, roughly how many years does it take to overflow? Aim to be within 10%.",
+  "hints": [
+    "You need \\(2^{64}\\) in powers of ten, and the number of seconds in a year.",
+    "\\(2^{10} = 1024 \\approx 10^3\\). Write \\(2^{64} = 2^4 \\cdot (2^{10})^6\\) and keep track of the \\(2.4\\%\\) error six times over.",
+    "\\(2^{64} \\approx 16 \\times 1.15 \\times 10^{18} \\approx 1.84 \\times 10^{19}\\). A year is close to \\(\\pi \\times 10^7\\) seconds."
+  ],
+  "answer": {
+    "text": "About 585 years. (\\(2^{64} \\approx 1.84 \\times 10^{19}\\); a year is about \\(3.16 \\times 10^{7}\\) seconds.)",
+    "value": 584.5420460906264,
+    "estimate": 586,
+    "accept": 0.1
+  },
+  "solution": "\\(2^{64} = 2^4 \\cdot (2^{10})^6 = 16 \\cdot 1024^6\\). Since \\(1024 = 10^3 \\times 1.024\\) and \\(1.024^6 \\approx 1 + 6(0.024) + 15(0.024)^2 \\approx 1.15\\), we get \\(2^{64} \\approx 1.84 \\times 10^{19}\\).\n\nAt \\(10^9\\) increments per second this is \\(1.84 \\times 10^{10}\\) seconds. A year is \\(365.25 \\times 86400 \\approx 3.16 \\times 10^7\\) seconds, which is close to \\(\\pi \\times 10^7\\).\n\n\\(1.84 \\times 10^{10} / (3.14 \\times 10^{7}) \\approx 586\\) years. The exact figure is 584.5.",
+  "cue": "A power of two has to be turned into a power of ten. Use \\(2^{10} \\approx 10^3\\) and correct for the \\(2.4\\%\\) per factor if you need the second digit.",
+  "verify": "verify/est-01-counter-overflow.py"
+}

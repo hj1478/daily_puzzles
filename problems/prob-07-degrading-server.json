@@ -1,0 +1,20 @@
+{
+  "id": "prob-07-degrading-server",
+  "title": "Minutes until the server is down",
+  "category": "probability",
+  "template": "first-step-analysis",
+  "difficulty": 2,
+  "statement": "A server is in one of three states: Healthy, Degraded or Down. Once a minute it changes state at random:\n\nFrom Healthy it becomes Degraded with probability \\(1/4\\) and otherwise stays Healthy.\n\nFrom Degraded it recovers to Healthy with probability \\(1/2\\), goes Down with probability \\(1/4\\), and otherwise stays Degraded.\n\nStarting from Healthy, what is the expected number of minutes until the server is Down?",
+  "hints": [
+    "The future depends only on the current state. Give the unknown expected time a name for each state you can be in.",
+    "Let \\(h\\) and \\(d\\) be the expected remaining minutes from Healthy and from Degraded. Spend one minute, then you are in some state again.",
+    "\\(h = 1 + \\tfrac34 h + \\tfrac14 d\\) and \\(d = 1 + \\tfrac12 h + \\tfrac14 d\\). Solve the pair."
+  ],
+  "answer": {
+    "text": "16 minutes",
+    "value": 16
+  },
+  "solution": "Let \\(h\\) and \\(d\\) be the expected remaining minutes from Healthy and from Degraded. Conditioning on what happens in the next minute:\n\n\\[ h = 1 + \\tfrac34 h + \\tfrac14 d, \\qquad d = 1 + \\tfrac12 h + \\tfrac14 d + \\tfrac14 \\cdot 0. \\]\n\nThe first equation gives \\(h = 4 + d\\). The second gives \\(\\tfrac34 d = 1 + \\tfrac12 h\\), so \\(d = \\tfrac43 + \\tfrac23 h\\). Substituting, \\(h = 4 + \\tfrac43 + \\tfrac23 h\\), so \\(h = 16\\) and \\(d = 12\\).",
+  "cue": "A process hops between a small number of states with fixed transition probabilities, and you want an expected time or a hitting probability. One unknown per state, one equation per state.",
+  "verify": "verify/prob-07-degrading-server.py"
+}
