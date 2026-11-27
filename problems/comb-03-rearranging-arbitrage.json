@@ -1,0 +1,20 @@
+{
+  "id": "comb-03-rearranging-arbitrage",
+  "title": "Rearranging ARBITRAGE",
+  "category": "combinatorics",
+  "template": "complement-counting",
+  "difficulty": 1,
+  "statement": "How many distinct arrangements of the letters of the word ARBITRAGE have the two R's *not* next to each other?",
+  "hints": [
+    "'Not adjacent' is harder to count than 'adjacent'. Count everything and subtract.",
+    "ARBITRAGE has 9 letters with A twice and R twice. For the bad arrangements, glue the two R's into a single block.",
+    "All arrangements: \\(\\frac{9!}{2!\\,2!}\\). With RR glued there are 8 objects with A repeated: \\(\\frac{8!}{2!}\\)."
+  ],
+  "answer": {
+    "text": "\\(\\dfrac{9!}{2!\\,2!} - \\dfrac{8!}{2!} = 90720 - 20160 = 70560\\)",
+    "value": 70560
+  },
+  "solution": "ARBITRAGE has 9 letters: A, R twice each, and B, I, T, G, E once. The number of distinct arrangements is \\(\\frac{9!}{2!\\,2!} = 90720\\).\n\nTo count those with the R's together, treat RR as one block. That leaves 8 objects, with A repeated: \\(\\frac{8!}{2!} = 20160\\).\n\nArrangements with the R's apart: \\(90720 - 20160 = 70560\\).",
+  "cue": "The condition is a 'not' or an 'at least one'. The opposite condition is usually a single clean structure (here, a glued block), so count that and subtract.",
+  "verify": "verify/comb-03-rearranging-arbitrage.py"
+}

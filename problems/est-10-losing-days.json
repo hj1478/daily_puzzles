@@ -1,0 +1,28 @@
+{
+  "id": "est-10-losing-days",
+  "title": "Losing days at Sharpe one",
+  "category": "estimation",
+  "template": "signal-to-noise",
+  "difficulty": 2,
+  "statement": "A strategy has an annualized Sharpe ratio of 1.0: its expected annual return equals the standard deviation of its annual return. Assume daily returns are independent and normally distributed, with 252 trading days in a year.\n\nEstimate (a) the probability that a given year loses money, and (b) the probability that a given day loses money.\n\nYou may use \\(P(Z < -1) \\approx 0.16\\) and the fact that the standard normal density at 0 is about \\(0.4\\).",
+  "hints": [
+    "A period loses money when its return falls more than (mean / standard deviation) standard deviations below its mean. What is that ratio for a year? For a day?",
+    "Over \\(n\\) days the mean grows like \\(n\\) and the standard deviation like \\(\\sqrt{n}\\). So the daily ratio is the annual ratio divided by \\(\\sqrt{252} \\approx 16\\).",
+    "(a) \\(P(Z < -1)\\). (b) \\(P(Z < -1/16)\\): start from \\(0.5\\) and subtract a thin strip of width \\(0.063\\) and height \\(0.4\\)."
+  ],
+  "answer": {
+    "text": "(a) About 16%. (b) About 47.5%.",
+    "value": {
+      "losing_year": 0.15865525393145707,
+      "losing_day": 0.4748856096817421
+    },
+    "estimate": {
+      "losing_year": 0.16,
+      "losing_day": 0.475
+    },
+    "accept": 0.05
+  },
+  "solution": "A normal return is negative when it is more than \\(\\mu/\\sigma\\) standard deviations below its mean.\n\n(a) For the year \\(\\mu/\\sigma = 1\\), so \\(P(\\text{losing year}) = P(Z < -1) \\approx 0.16\\).\n\n(b) The daily mean is the annual mean divided by 252, and the daily standard deviation is the annual one divided by \\(\\sqrt{252}\\). So the daily ratio is \\(1/\\sqrt{252} \\approx 1/16 = 0.063\\).\n\n\\(P(Z < -0.063) \\approx 0.5 - 0.063 \\times 0.4 = 0.475\\).\n\nSo a strategy that makes money in five years out of six still loses on 47.5% of days. Edge accumulates like \\(n\\) and noise like \\(\\sqrt{n}\\); over a single day the noise dominates completely.",
+  "cue": "The same edge is viewed over different horizons. The ratio of mean to standard deviation grows like \\(\\sqrt{\\text{time}}\\), so convert the ratio to the horizon in question and read off a normal probability.",
+  "verify": "verify/est-10-losing-days.py"
+}

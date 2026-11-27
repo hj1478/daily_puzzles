@@ -1,0 +1,20 @@
+{
+  "id": "comb-04-sum-to-21",
+  "title": "A pair that sums to 21",
+  "category": "combinatorics",
+  "template": "pigeonhole",
+  "difficulty": 1,
+  "statement": "You choose distinct whole numbers from \\(1, 2, \\dots, 20\\).\n\nWhat is the smallest number of choices that guarantees that some two of your numbers add up to 21, no matter which numbers you pick?",
+  "hints": [
+    "Think about the worst case: how many numbers can you pick while avoiding such a pair?",
+    "Group the numbers into pairs that add up to 21: \\(\\{1, 20\\}, \\{2, 19\\}, \\dots\\). How many pairs are there?",
+    "There are 10 pairs. You can take one number from each without making 21. What happens with one more?"
+  ],
+  "answer": {
+    "text": "11",
+    "value": 11
+  },
+  "solution": "Split \\(1, \\dots, 20\\) into the 10 pairs \\(\\{1, 20\\}, \\{2, 19\\}, \\dots, \\{10, 11\\}\\), each summing to 21. Two chosen numbers add up to 21 exactly when they come from the same pair.\n\nTaking one number from each pair (for example \\(1, \\dots, 10\\)) gives 10 numbers with no such pair, so 10 choices are not enough. With 11 choices and only 10 pairs, two of the chosen numbers must lie in the same pair.\n\nThe answer is 11.",
+  "cue": "The question asks what is *guaranteed* however the choices are made. Find the boxes (here, the pairs summing to 21) so that two items in one box give what you want, then count boxes.",
+  "verify": "verify/comb-04-sum-to-21.py"
+}

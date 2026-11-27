@@ -1,0 +1,20 @@
+{
+  "id": "prob-15-tying-shoelaces",
+  "title": "Tying shoelaces",
+  "category": "probability",
+  "template": "linearity-of-expectation",
+  "difficulty": 3,
+  "statement": "A box holds 12 shoelaces, so there are 24 loose ends. You pick two loose ends at random and tie them together, and you repeat this until no loose ends are left.\n\nWhat is the expected number of closed loops at the end?",
+  "hints": [
+    "The final configuration is complicated, but the number of loops is a count. When exactly is a loop created?",
+    "Each tie either joins two different strands into one longer strand, or joins the two ends of the same strand and closes a loop. Either way the number of open strands drops by one.",
+    "When \\(k\\) open strands remain there are \\(2k\\) loose ends. Having picked one end, the other end of the same strand is 1 of the \\(2k - 1\\) remaining. Sum \\(\\tfrac{1}{2k - 1}\\) for \\(k = 12, 11, \\dots, 1\\)."
+  ],
+  "answer": {
+    "text": "\\(1 + \\tfrac13 + \\tfrac15 + \\dots + \\tfrac1{23} \\approx 2.22\\)",
+    "value": "744355888/334639305"
+  },
+  "solution": "Each tie reduces the number of open strands by exactly one: either two strands merge into one, or one strand closes into a loop. So there are exactly 12 ties, made when there are \\(k = 12, 11, \\dots, 1\\) open strands.\n\nWith \\(k\\) open strands there are \\(2k\\) loose ends. Pick one; the tie closes a loop exactly when the second end chosen is the other end of the same strand, which has probability \\(\\tfrac{1}{2k - 1}\\).\n\nLet \\(I_k\\) indicate that the tie made with \\(k\\) strands left closes a loop. The number of loops is \\(\\sum I_k\\), so\n\n\\[ E[\\text{loops}] = \\sum_{k=1}^{12} \\frac{1}{2k - 1} = 1 + \\frac13 + \\frac15 + \\dots + \\frac1{23} \\approx 2.22. \\]\n\nEven with 12 laces you expect barely more than two loops; the sum grows like \\(\\tfrac12 \\ln n\\).",
+  "cue": "A random process builds a structure step by step and you want the expected number of some feature. Attach an indicator to each *step* that can create the feature, and note that the state before each step is simple even though the history is not.",
+  "verify": "verify/prob-15-tying-shoelaces.py"
+}

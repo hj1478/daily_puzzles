@@ -1,0 +1,20 @@
+{
+  "id": "comb-02-charging-station",
+  "title": "Through the charging station",
+  "category": "combinatorics",
+  "template": "lattice-paths",
+  "difficulty": 1,
+  "statement": "A delivery robot travels on a street grid from the depot at \\((0, 0)\\) to a customer at \\((6, 4)\\). Each move takes it one block east or one block north. On the way it must pass through the charging station at \\((3, 2)\\).\n\nHow many routes are possible?",
+  "hints": [
+    "A route is just a sequence of E and N moves. How many of each are needed for one leg?",
+    "Split the trip at the charging station. The two legs can be chosen independently.",
+    "Depot to station: 3 E and 2 N in some order, \\(\\binom{5}{2}\\) ways. Station to customer: again 3 E and 2 N."
+  ],
+  "answer": {
+    "text": "\\(\\binom{5}{2}\\cdot\\binom{5}{2} = 100\\)",
+    "value": 100
+  },
+  "solution": "A route from \\((0,0)\\) to \\((3,2)\\) is a sequence of 3 east moves and 2 north moves; choosing which 2 of the 5 moves are north gives \\(\\binom{5}{2} = 10\\) routes.\n\nFrom \\((3,2)\\) to \\((6,4)\\) is again 3 east and 2 north: 10 routes.\n\nThe legs are independent, so there are \\(10 \\times 10 = 100\\) routes.",
+  "cue": "Monotone movement on a grid. A path is a word in two letters, so count the positions of one letter; a forced waypoint splits the path into independent legs that multiply.",
+  "verify": "verify/comb-02-charging-station.py"
+}

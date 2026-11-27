@@ -1,0 +1,20 @@
+{
+  "id": "prob-08-unequal-patience",
+  "title": "Unequal patience",
+  "category": "probability",
+  "template": "geometric-probability",
+  "difficulty": 2,
+  "statement": "Ana and Ben each arrive at a cafe at a uniformly random time between noon and 1 pm, independently. Ana waits 10 minutes for the other and then leaves. Ben waits 20 minutes.\n\nWhat is the probability that they meet?",
+  "hints": [
+    "Two independent uniform times make a uniformly random point in a square. Which part of the square is 'they meet'?",
+    "Let \\(a\\) and \\(b\\) be the arrival times in minutes. They fail to meet when \\(b > a + 10\\) (Ana has left) or \\(a > b + 20\\) (Ben has left). Draw both regions.",
+    "The two failure regions are right triangles with legs 50 and 40. Subtract their areas from \\(60^2\\)."
+  ],
+  "answer": {
+    "text": "\\(31/72 \\approx 0.431\\)",
+    "value": "31/72"
+  },
+  "solution": "Let \\(a, b \\in [0, 60]\\) be the arrival times of Ana and Ben. The point \\((a, b)\\) is uniform on a square of area 3600.\n\nThey miss each other in two cases. If Ben arrives more than 10 minutes after Ana, \\(b > a + 10\\): a right triangle with legs 50, area 1250. If Ana arrives more than 20 minutes after Ben, \\(a > b + 20\\): a right triangle with legs 40, area 800.\n\n\\[ P(\\text{meet}) = 1 - \\frac{1250 + 800}{3600} = \\frac{1550}{3600} = \\frac{31}{72}. \\]",
+  "cue": "Two (or three) independent *uniform* quantities and a condition that compares them. Probability is area: draw the square and shade the region.",
+  "verify": "verify/prob-08-unequal-patience.py"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "prob-06-one-extra-backtest",
+  "title": "One extra backtest",
+  "category": "probability",
+  "template": "symmetry",
+  "difficulty": 2,
+  "statement": "Ana runs 9 backtests and Ben runs 8. Every backtest succeeds with probability \\(1/2\\), independently of all the others.\n\nWhat is the probability that Ana ends up with strictly more successes than Ben?",
+  "hints": [
+    "Summing over binomial probabilities works but is painful. Ana and Ben are almost in the same position. What breaks the tie?",
+    "Look at Ana's first 8 backtests against Ben's 8. Ana is ahead, behind or level, and by symmetry ahead and behind are equally likely.",
+    "Ana wins if she is ahead after 8, or level after 8 and her ninth succeeds. With \\(P(\\text{ahead}) = P(\\text{behind}) = a\\) and \\(P(\\text{level}) = 1 - 2a\\), compute \\(a + \\tfrac12(1 - 2a)\\)."
+  ],
+  "answer": {
+    "text": "\\(1/2\\)",
+    "value": "1/2"
+  },
+  "solution": "Compare Ana's first 8 backtests with Ben's 8. Let \\(a\\) be the probability that Ana is ahead after these. By symmetry Ben is ahead with probability \\(a\\) too, and they are level with probability \\(1 - 2a\\).\n\nAna finishes strictly ahead if she was ahead already (her ninth cannot hurt), or if they were level and her ninth succeeds. If she was behind, one more success can at best tie.\n\n\\[ P = a + \\tfrac12(1 - 2a) = \\tfrac12. \\]\n\nA second route: Ana has more successes than Ben exactly when she does not have more failures than Ben (she cannot have both, and with 9 against 8 she must have one). Successes and failures are symmetric, so the probability is \\(1/2\\).",
+  "cue": "Two players in nearly identical situations, one with a single extra trial. Pair off the identical part, use symmetry there, and let the extra trial break ties.",
+  "verify": "verify/prob-06-one-extra-backtest.py"
+}

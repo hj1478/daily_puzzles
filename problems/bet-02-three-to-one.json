@@ -1,0 +1,23 @@
+{
+  "id": "bet-02-three-to-one",
+  "title": "Three to one against",
+  "category": "betting",
+  "template": "edge-and-odds",
+  "difficulty": 1,
+  "statement": "A bookmaker offers 3-to-1 against an event: stake $1 and you make a profit of $3 if it happens, and lose the $1 if it does not. You believe the event has probability \\(0.3\\).\n\n(a) What is your expected profit per dollar staked?\n\n(b) What probability would make the bet exactly fair?",
+  "hints": [
+    "Write the two outcomes with their profits and weight them by your probabilities.",
+    "(a) \\(0.3 \\times 3 + 0.7 \\times (-1)\\).",
+    "(b) The bet is fair when \\(3p = 1 - p\\). Odds of \\(b\\)-to-1 against correspond to a break-even probability of \\(\\tfrac{1}{b + 1}\\)."
+  ],
+  "answer": {
+    "text": "(a) \\(+\\$0.20\\) per dollar staked. (b) \\(p = 1/4\\).",
+    "value": {
+      "ev_per_dollar": "1/5",
+      "break_even_probability": "1/4"
+    }
+  },
+  "solution": "(a) You gain 3 with probability \\(0.3\\) and lose 1 with probability \\(0.7\\): \\(0.3 \\times 3 - 0.7 \\times 1 = +0.20\\) per dollar.\n\n(b) With probability \\(p\\) the expected profit is \\(3p - (1 - p) = 4p - 1\\), which is zero at \\(p = 1/4\\). Odds of \\(b\\)-to-1 against imply a probability of \\(\\tfrac{1}{b + 1}\\).\n\nYour edge comes from the gap between your probability (\\(0.30\\)) and the implied one (\\(0.25\\)): \\(\\text{EV} = (b + 1)(p - p_{\\text{implied}}) = 4 \\times 0.05\\).",
+  "cue": "Odds are quoted and you hold your own probability. Convert the odds to an implied probability, \\(1/(b+1)\\); your expected profit per unit staked is \\(pb - (1 - p)\\).",
+  "verify": "verify/bet-02-three-to-one.py"
+}

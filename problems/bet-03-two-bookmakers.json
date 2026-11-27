@@ -1,0 +1,23 @@
+{
+  "id": "bet-03-two-bookmakers",
+  "title": "Two bookmakers",
+  "category": "betting",
+  "template": "arbitrage",
+  "difficulty": 1,
+  "statement": "A match has exactly two possible results: X wins or Y wins. Bookmaker A pays \\(2.10\\) per dollar staked on X (stake included). Bookmaker B pays \\(2.05\\) per dollar staked on Y (stake included).\n\nYou have $100 to stake in total. How should you split it to receive the same amount whichever side wins, and what is your guaranteed profit?",
+  "hints": [
+    "Convert each price to an implied probability, \\(1/\\text{price}\\). What do the two implied probabilities add up to?",
+    "\\(1/2.10 + 1/2.05 \\approx 0.476 + 0.488 = 0.964 < 1\\), so a sure profit exists. Choose stakes so that the two payouts are equal.",
+    "You need \\(2.10\\,s = 2.05\\,(100 - s)\\): stake in inverse proportion to the prices."
+  ],
+  "answer": {
+    "text": "Stake \\(\\$49.40\\) on X and \\(\\$50.60\\) on Y. Either way you receive \\(\\$103.73\\): a sure profit of about \\(\\$3.73\\).",
+    "value": {
+      "stake_on_x": "4100/83",
+      "guaranteed_profit": "310/83"
+    }
+  },
+  "solution": "Stake \\(s\\) on X and \\(100 - s\\) on Y. The payouts are equal when \\(2.10\\,s = 2.05\\,(100 - s)\\), so\n\n\\[ s = \\frac{100 \\times 2.05}{2.10 + 2.05} = \\frac{205}{4.15} \\approx 49.40. \\]\n\nEither result then pays \\(2.10 \\times 49.40 \\approx 103.73\\), a guaranteed profit of about \\(\\$3.73\\) on \\(\\$100\\).\n\nWhy it exists: the implied probabilities \\(1/2.10 + 1/2.05 \\approx 0.964\\) add up to less than 1. Whenever the best available prices across all outcomes have implied probabilities summing to less than 1, staking in proportion to those implied probabilities locks in a return of \\(1/\\text{sum} - 1\\), here \\(1/0.964 - 1 \\approx 3.7\\%\\).",
+  "cue": "Prices from different sources cover every outcome. Add the implied probabilities (\\(1/\\text{price}\\)); a total below 1 is a sure profit, taken by staking in proportion to them.",
+  "verify": "verify/bet-03-two-bookmakers.py"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "bet-08-lopsided-matching",
+  "title": "Lopsided matching",
+  "category": "betting",
+  "template": "indifference-mixing",
+  "difficulty": 2,
+  "statement": "You and an opponent each secretly choose Heads or Tails and then reveal. If both chose Heads, the opponent pays you $3. If both chose Tails, the opponent pays you $1. If the choices differ, you pay the opponent $2.\n\nBoth of you play optimally. How often should you choose Heads, and what is the game worth to you per round?",
+  "hints": [
+    "Any predictable choice can be exploited, so you must randomize. Which mixing probability leaves the opponent with no good reply?",
+    "If you play Heads with probability \\(p\\), your expected payoff is \\(3p - 2(1 - p)\\) against Heads and \\(-2p + (1 - p)\\) against Tails. The opponent will pick whichever is worse for you.",
+    "Make the two equal: \\(5p - 2 = 1 - 3p\\)."
+  ],
+  "answer": {
+    "text": "Play Heads \\(3/8\\) of the time. The game is worth \\(-\\$0.125\\) to you per round: it favours the opponent.",
+    "value": {
+      "p_heads": "3/8",
+      "value": "-1/8"
+    }
+  },
+  "solution": "Suppose you play Heads with probability \\(p\\). Against an opponent playing Heads you expect \\(3p - 2(1 - p) = 5p - 2\\); against Tails, \\(-2p + (1 - p) = 1 - 3p\\).\n\nThe opponent chooses the reply that is worse for you, so you want to maximize the smaller of the two. That happens where they are equal:\n\n\\[ 5p - 2 = 1 - 3p \\quad\\Longrightarrow\\quad p = \\tfrac38. \\]\n\nThe value is \\(5 \\cdot \\tfrac38 - 2 = -\\tfrac18\\). By the same calculation the opponent also plays Heads \\(\\tfrac38\\) of the time.\n\nThe game looks fair, since the payments \\(3 + 1\\) and \\(2 + 2\\) balance, but it is not: the opponent can steer play towards the mismatches. You should decline to play.",
+  "cue": "A simultaneous-move, zero-sum game with no pure-strategy solution. Mix so that the *opponent* is indifferent between their options; the common payoff is the value of the game.",
+  "verify": "verify/bet-08-lopsided-matching.py"
+}

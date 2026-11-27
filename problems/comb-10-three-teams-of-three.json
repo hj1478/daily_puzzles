@@ -1,0 +1,20 @@
+{
+  "id": "comb-10-three-teams-of-three",
+  "title": "Three teams of three",
+  "category": "combinatorics",
+  "template": "overcount-and-divide",
+  "difficulty": 2,
+  "statement": "Nine analysts are to be split into three project teams of three people each. The teams have no names or other distinguishing features: only who works with whom matters.\n\nIn how many ways can the split be made?",
+  "hints": [
+    "Pretend for a moment that the teams are labelled A, B and C. That version is a straightforward product.",
+    "Labelled: \\(\\binom93\\binom63\\binom33 = 1680\\). How many labelled assignments correspond to the same unlabelled split?",
+    "Each split is counted once for every way of attaching the labels A, B, C to its three teams, that is \\(3! = 6\\) times."
+  ],
+  "answer": {
+    "text": "\\(\\dfrac{9!}{(3!)^3 \\cdot 3!} = 280\\)",
+    "value": 280
+  },
+  "solution": "If the teams were labelled A, B, C there would be \\(\\binom93\\binom63\\binom33 = 84 \\cdot 20 \\cdot 1 = 1680\\) assignments.\n\nThe teams are not labelled, and each unlabelled split corresponds to \\(3! = 6\\) labelled assignments (the ways of attaching A, B, C to its three teams). Every split is overcounted by the same factor, so the answer is \\(1680 / 6 = 280\\).",
+  "cue": "The things being formed are *interchangeable* (unnamed groups, unordered pairs, seats at a round table). Count a labelled version, then divide by the number of labellings of each outcome, after checking that the factor is the same for all.",
+  "verify": "verify/comb-10-three-teams-of-three.py"
+}

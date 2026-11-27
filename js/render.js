@@ -41,7 +41,7 @@ function tex(src, displayMode) {
 }
 
 function inline(text) {
-  return esc(text)
+  return esc(text.replace(/\\\$/g, '$'))
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }

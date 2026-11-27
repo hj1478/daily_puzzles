@@ -1,0 +1,20 @@
+{
+  "id": "comb-07-no-two-down-ticks",
+  "title": "No two down-ticks in a row",
+  "category": "combinatorics",
+  "template": "recursion",
+  "difficulty": 2,
+  "statement": "A price moves for 10 ticks. Each tick is either up (U) or down (D).\n\nHow many of the \\(2^{10}\\) possible sequences never have two down-ticks in a row?",
+  "hints": [
+    "Try small cases first: lengths 1, 2, 3, 4 give 2, 3, 5, 8. Why?",
+    "Let \\(a_n\\) be the count for length \\(n\\). Look at the last tick: if it is U, what can come before? If it is D, what must the tick before it be?",
+    "\\(a_n = a_{n-1} + a_{n-2}\\) with \\(a_1 = 2\\), \\(a_2 = 3\\). Iterate up to \\(a_{10}\\)."
+  ],
+  "answer": {
+    "text": "144",
+    "value": 144
+  },
+  "solution": "Let \\(a_n\\) be the number of valid sequences of length \\(n\\).\n\nA valid sequence ending in U is any valid sequence of length \\(n - 1\\) followed by U: \\(a_{n-1}\\) of them. A valid sequence ending in D must have U just before it, so it is a valid sequence of length \\(n - 2\\) followed by UD: \\(a_{n-2}\\) of them.\n\nSo \\(a_n = a_{n-1} + a_{n-2}\\), with \\(a_1 = 2\\) and \\(a_2 = 3\\). The sequence runs \\(2, 3, 5, 8, 13, 21, 34, 55, 89, 144\\), so \\(a_{10} = 144\\).",
+  "cue": "Sequences built one symbol at a time under a *local* rule (what may follow what). Condition on the last symbol to relate length \\(n\\) to shorter lengths.",
+  "verify": "verify/comb-07-no-two-down-ticks.py"
+}

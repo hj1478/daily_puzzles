@@ -1,0 +1,20 @@
+{
+  "id": "comb-14-tiling-three-by-eight",
+  "title": "Tiling a 3 by 8 board",
+  "category": "combinatorics",
+  "template": "recursion",
+  "difficulty": 3,
+  "statement": "In how many ways can a \\(3 \\times 8\\) board be completely covered by \\(1 \\times 2\\) dominoes, each placed horizontally or vertically, with no overlaps?",
+  "hints": [
+    "For a \\(2 \\times n\\) board the last column gives a Fibonacci recursion. For width 3 a single sequence is not enough: the right-hand edge can be left in more than one shape.",
+    "Let \\(a_n\\) count tilings of the full \\(3 \\times n\\) board and \\(b_n\\) count tilings of a \\(3 \\times n\\) board with one corner cell removed. Look at how the last column can be covered in each case.",
+    "\\(a_n = a_{n-2} + 2b_{n-1}\\) and \\(b_n = a_{n-1} + b_{n-2}\\), with \\(a_0 = 1\\), \\(b_1 = 1\\). Eliminating \\(b\\) gives \\(a_n = 4a_{n-2} - a_{n-4}\\)."
+  ],
+  "answer": {
+    "text": "153",
+    "value": 153
+  },
+  "solution": "Let \\(a_n\\) be the number of tilings of a \\(3 \\times n\\) board, and \\(b_n\\) the number for a \\(3 \\times n\\) board with one corner cell of the last column missing.\n\n**Full board.** Cover the last column by three horizontal dominoes (leaving a full \\(3 \\times (n - 2)\\) board), or by one vertical domino in the top two or bottom two cells plus one horizontal domino (leaving a board of width \\(n - 1\\) with a corner missing, in 2 mirror-image ways): \\(a_n = a_{n-2} + 2 b_{n-1}\\).\n\n**Board with a missing corner.** The two remaining cells of the last column are covered by one vertical domino (leaving a full board of width \\(n - 1\\)) or by two horizontal dominoes (leaving a board of width \\(n - 2\\) with a corner missing): \\(b_n = a_{n-1} + b_{n-2}\\).\n\nStarting from \\(a_0 = 1\\), \\(b_1 = 1\\) (and \\(a\\) odd \\(= 0\\), \\(b\\) even \\(= 0\\)): \\(a_2 = 3\\), \\(b_3 = 4\\), \\(a_4 = 11\\), \\(b_5 = 15\\), \\(a_6 = 41\\), \\(b_7 = 56\\), \\(a_8 = 41 + 2 \\cdot 56 = 153\\).\n\nEquivalently \\(a_n = 4a_{n-2} - a_{n-4}\\): \\(1, 3, 11, 41, 153\\).",
+  "cue": "A structure is built up in one direction and the boundary can be left in a *few* different shapes. Introduce one sequence per boundary shape and write linked recursions.",
+  "verify": "verify/comb-14-tiling-three-by-eight.py"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "prob-14-seven-heads-in-nine",
+  "title": "Seven heads in nine",
+  "category": "probability",
+  "template": "bayes-update",
+  "difficulty": 3,
+  "statement": "A coin lands heads with an unknown probability \\(p\\). Before seeing any flips you regard every value of \\(p\\) between 0 and 1 as equally likely.\n\nThe coin is flipped 9 times and shows 7 heads. What is the probability that the tenth flip is heads?",
+  "hints": [
+    "The answer is not \\(7/9\\). You need the posterior distribution of \\(p\\) and then its mean.",
+    "The posterior density is proportional to \\(p^7(1 - p)^2\\). The probability of heads next is \\(\\int p \\cdot p^7(1-p)^2\\,dp \\big/ \\int p^7(1-p)^2\\,dp\\).",
+    "Use \\(\\int_0^1 p^a (1 - p)^b\\,dp = \\dfrac{a!\\,b!}{(a + b + 1)!}\\). Alternatively: place 11 points uniformly on a line and think about ranks."
+  ],
+  "answer": {
+    "text": "\\(8/11 \\approx 0.727\\)",
+    "value": "8/11"
+  },
+  "solution": "With a uniform prior, the posterior density of \\(p\\) after 7 heads and 2 tails is proportional to \\(p^7(1 - p)^2\\). The probability that the next flip is heads is the posterior mean of \\(p\\):\n\n\\[ \\frac{\\int_0^1 p^8 (1 - p)^2\\,dp}{\\int_0^1 p^7 (1 - p)^2\\,dp} = \\frac{8!\\,2!/11!}{7!\\,2!/10!} = \\frac{8}{11}. \\]\n\nThis is the rule of succession: after \\(k\\) successes in \\(n\\) trials with a uniform prior, the next trial succeeds with probability \\(\\frac{k + 1}{n + 2}\\). It behaves as if you had seen one extra head and one extra tail before starting.",
+  "cue": "The probability itself is unknown with a stated prior, you observe some trials, and you must predict the next one. Posterior first, then average. With a uniform prior the shortcut is \\((k+1)/(n+2)\\).",
+  "verify": "verify/prob-14-seven-heads-in-nine.py"
+}

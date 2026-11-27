@@ -1,0 +1,20 @@
+{
+  "id": "comb-15-capped-at-eight",
+  "title": "Twenty tickets, capped at eight",
+  "category": "combinatorics",
+  "template": "inclusion-exclusion",
+  "difficulty": 3,
+  "statement": "Twenty identical support tickets are distributed among four desks. A desk may receive none, but no desk can take more than 8.\n\nIn how many ways can the tickets be distributed? (Only the number each desk receives matters.)",
+  "hints": [
+    "Without the cap this is stars and bars. The cap is an upper bound, which stars and bars cannot handle directly.",
+    "Count all distributions, subtract those where some chosen desk gets at least 9, and correct for double counting. To force a desk to have at least 9, hand it 9 tickets first.",
+    "\\(\\binom{23}{3} - \\binom41\\binom{14}{3} + \\binom42\\binom{5}{3}\\). Three desks cannot all exceed the cap, since \\(27 > 20\\)."
+  ],
+  "answer": {
+    "text": "\\(\\binom{23}{3} - 4\\binom{14}{3} + 6\\binom{5}{3} = 1771 - 1456 + 60 = 375\\)",
+    "value": 375
+  },
+  "solution": "Without the cap, the number of solutions of \\(x_1 + x_2 + x_3 + x_4 = 20\\) in non-negative integers is \\(\\binom{23}{3} = 1771\\).\n\nLet \\(B_i\\) be the set of solutions with \\(x_i \\ge 9\\). Giving desk \\(i\\) nine tickets up front leaves 11 to distribute freely: \\(|B_i| = \\binom{14}{3} = 364\\). For two desks, 18 tickets are committed and 2 remain: \\(|B_i \\cap B_j| = \\binom{5}{3} = 10\\). Three desks over the cap would need 27 tickets, which is impossible.\n\nBy inclusion-exclusion the number of valid distributions is\n\n\\[ 1771 - 4 \\cdot 364 + 6 \\cdot 10 = 375. \\]",
+  "cue": "Stars and bars with *upper* bounds. Lower bounds can be removed by pre-allocating; upper bounds cannot, so count the violations ('at least cap + 1') by pre-allocating and apply inclusion-exclusion.",
+  "verify": "verify/comb-15-capped-at-eight.py"
+}

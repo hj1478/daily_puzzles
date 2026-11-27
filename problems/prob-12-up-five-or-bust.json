@@ -1,0 +1,23 @@
+{
+  "id": "prob-12-up-five-or-bust",
+  "title": "Eight dollars or bust",
+  "category": "probability",
+  "template": "martingale-stopping",
+  "difficulty": 3,
+  "statement": "You start with \\$3. Each round you win \\$1 with probability \\(0.6\\) and lose \\$1 with probability \\(0.4\\), independently. You stop when you have \\$8 or \\$0.\n\n(a) What is the probability that you finish with \\$8?\n\n(b) What is the expected number of rounds played?",
+  "hints": [
+    "For a fair game your fortune itself is a martingale. Here the game is biased, so look for a function of your fortune whose expectation does not change from round to round.",
+    "With \\(r = 0.4/0.6 = 2/3\\), check that \\(r^{\\text{fortune}}\\) has the same expectation after a round as before. Its value at the start must equal its expected value at the end.",
+    "(a) \\(r^3 = P \\cdot r^8 + (1 - P)\\cdot 1\\). (b) Your fortune drifts up by \\(0.2\\) per round, so fortune minus \\(0.2 \\times\\) rounds is a martingale: \\(E[\\text{final fortune}] - 3 = 0.2\\,E[T]\\)."
+  ],
+  "answer": {
+    "text": "(a) \\(\\dfrac{1 - (2/3)^3}{1 - (2/3)^8} = \\dfrac{4617}{6305} \\approx 0.732\\). (b) \\(\\dfrac{8(0.732\\ldots) - 3}{0.2} = \\dfrac{18021}{1261} \\approx 14.3\\) rounds.",
+    "value": {
+      "p_reach_8": "4617/6305",
+      "expected_rounds": "18021/1261"
+    }
+  },
+  "solution": "Let \\(X_n\\) be your fortune and \\(r = q/p = 2/3\\).\n\n(a) \\(r^{X_n}\\) is a martingale: \\(0.6\\, r^{x+1} + 0.4\\, r^{x-1} = r^x(0.6 r + 0.4/r) = r^x(0.4 + 0.6) = r^x\\). Stopping at 0 or 8 and equating the start with the expected end,\n\n\\[ r^3 = P\\, r^8 + (1 - P), \\qquad P = \\frac{1 - r^3}{1 - r^8} = \\frac{19/27}{6305/6561} = \\frac{4617}{6305} \\approx 0.732. \\]\n\n(b) Each round adds \\(0.6 - 0.4 = 0.2\\) on average, so \\(X_n - 0.2n\\) is a martingale and \\(E[X_T] - 0.2\\,E[T] = 3\\). Since \\(E[X_T] = 8P\\),\n\n\\[ E[T] = \\frac{8P - 3}{0.2} = \\frac{18021}{1261} \\approx 14.3. \\]",
+  "cue": "A \\(\\pm 1\\) walk between two barriers. Find a quantity whose expectation is conserved (the fortune if fair, \\((q/p)^{\\text{fortune}}\\) if biased, fortune minus drift times time for durations) and equate start with end.",
+  "verify": "verify/prob-12-up-five-or-bust.py"
+}

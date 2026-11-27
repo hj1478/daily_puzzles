@@ -1,0 +1,20 @@
+{
+  "id": "prob-11-four-points-in-an-arc",
+  "title": "Four points in a narrow arc",
+  "category": "probability",
+  "template": "disjoint-union",
+  "difficulty": 3,
+  "statement": "Four points are chosen independently and uniformly at random on a circle.\n\nWhat is the probability that all four lie on some arc whose length is one third of the circumference?",
+  "hints": [
+    "The arc is not fixed in advance, which is what makes this hard. Try to pin the arc to one of the points.",
+    "If all four points fit in an arc of one third of the circle, exactly one of them is the 'first' going clockwise, with the other three within one third of the circle clockwise from it.",
+    "Let \\(E_i\\) be the event that the other three points lie within a third of the circle clockwise from point \\(i\\). These four events cannot happen together, and each has probability \\((1/3)^3\\)."
+  ],
+  "answer": {
+    "text": "\\(4 \\cdot (1/3)^3 = 4/27 \\approx 0.148\\)",
+    "value": "4/27"
+  },
+  "solution": "For each point \\(i\\), let \\(E_i\\) be the event that the other three points all lie within one third of the circle clockwise from point \\(i\\). Given point \\(i\\), each other point lands in that arc with probability \\(1/3\\), so \\(P(E_i) = (1/3)^3 = 1/27\\).\n\nAll four points fit in some arc of one third of the circle exactly when at least one \\(E_i\\) happens: take the arc starting at the most counter-clockwise point.\n\nTwo of these events cannot happen at once. If \\(E_i\\) and \\(E_j\\) both held, \\(j\\) would be within a third of the circle clockwise from \\(i\\) and \\(i\\) within a third clockwise from \\(j\\), which would need the two arcs to add up to the full circle. Since \\(\\tfrac13 + \\tfrac13 < 1\\), that is impossible.\n\nSo the events are disjoint and the probability is \\(4 \\cdot \\tfrac{1}{27} = \\tfrac{4}{27}\\). The same argument gives \\(n x^{n-1}\\) for \\(n\\) points and an arc of fraction \\(x \\le \\tfrac12\\).",
+  "cue": "'Some arc', 'some interval', 'some window' contains everything, with the window free to move. Anchor the window at each point in turn: the anchored events are disjoint, so their probabilities add.",
+  "verify": "verify/prob-11-four-points-in-an-arc.py"
+}

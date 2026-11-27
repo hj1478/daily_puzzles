@@ -1,0 +1,22 @@
+{
+  "id": "est-09-seeing-every-value",
+  "title": "Seeing every value",
+  "category": "estimation",
+  "template": "harmonic-sum",
+  "difficulty": 2,
+  "statement": "A random number generator outputs whole numbers from 1 to 200, each equally likely and independently of earlier outputs.\n\nEstimate the expected number of outputs needed until every one of the 200 values has appeared at least once. You may use \\(\\ln 2 \\approx 0.69\\) and \\(\\ln 10 \\approx 2.30\\).",
+  "hints": [
+    "Break the wait into stages by how many values have been seen so far.",
+    "When \\(k\\) values are still missing, each output is new with probability \\(k/200\\), so the wait is \\(200/k\\). The total is \\(200\\left(1 + \\tfrac12 + \\dots + \\tfrac1{200}\\right)\\).",
+    "\\(1 + \\tfrac12 + \\dots + \\tfrac1n \\approx \\ln n + 0.577\\). And \\(\\ln 200 = \\ln 2 + 2\\ln 10\\)."
+  ],
+  "answer": {
+    "text": "About 1,180 outputs (\\(200 \\times H_{200} \\approx 1175.6\\)).",
+    "value": 1175.6061896242888,
+    "estimate": 1176,
+    "accept": 0.05
+  },
+  "solution": "When \\(k\\) values are still unseen, each output is new with probability \\(k/200\\), so the expected wait for the next new value is \\(200/k\\). Adding over \\(k = 200, 199, \\dots, 1\\):\n\n\\[ E = 200\\left(1 + \\tfrac12 + \\tfrac13 + \\dots + \\tfrac1{200}\\right) = 200\\,H_{200}. \\]\n\nThe harmonic sum is \\(H_n \\approx \\ln n + 0.577\\). Here \\(\\ln 200 = \\ln 2 + 2 \\ln 10 \\approx 0.69 + 4.61 = 5.30\\), so \\(H_{200} \\approx 5.88\\) and \\(E \\approx 1176\\).\n\nNote the size: almost six times the number of values. The last few values are what cost the most: the final one alone takes 200 outputs on average.",
+  "cue": "Waiting to collect *all* of \\(n\\) equally likely things. The stages have mean waits \\(n/k\\), which sum to \\(n H_n \\approx n(\\ln n + 0.577)\\).",
+  "verify": "verify/est-09-seeing-every-value.py"
+}

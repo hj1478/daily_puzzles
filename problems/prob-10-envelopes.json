@@ -1,0 +1,20 @@
+{
+  "id": "prob-10-envelopes",
+  "title": "Envelopes until the first prize",
+  "category": "probability",
+  "template": "symmetry",
+  "difficulty": 2,
+  "statement": "There are 30 sealed envelopes on a table and exactly 5 of them contain a prize. You open envelopes one at a time in a random order and stop as soon as you find a prize.\n\nWhat is the expected number of envelopes you open, counting the one with the prize?",
+  "hints": [
+    "You could sum \\(k \\cdot P(\\text{first prize is the } k\\text{-th envelope})\\). There is a way to avoid the sum entirely.",
+    "Picture all 30 envelopes in their random order. The 5 prizes split the 25 empty envelopes into 6 groups: before the first prize, between prizes, and after the last.",
+    "By symmetry each of the 6 groups has the same expected size, \\(25/6\\). You open the first group and then one prize."
+  ],
+  "answer": {
+    "text": "\\(31/6 \\approx 5.17\\)",
+    "value": "31/6"
+  },
+  "solution": "Lay the envelopes out in the random order. The 5 prize envelopes cut the 25 empty ones into 6 groups (some possibly of size zero): those before the first prize, the four groups between consecutive prizes, and those after the last prize.\n\nEvery empty envelope is equally likely to fall in each of the 6 groups, so each group has expected size \\(25/6\\). You open the whole first group and then the first prize:\n\n\\[ \\frac{25}{6} + 1 = \\frac{31}{6}. \\]\n\nIn general, with \\(n\\) items of which \\(m\\) are special, the first special item is expected at position \\(\\frac{n+1}{m+1}\\).",
+  "cue": "A random ordering, and a question about where the first (or \\(k\\)-th) special item sits. The special items cut the others into gaps that are identical by symmetry.",
+  "verify": "verify/prob-10-envelopes.py"
+}

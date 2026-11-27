@@ -1,0 +1,20 @@
+{
+  "id": "bet-04-look-before-you-buy",
+  "title": "Look before you buy",
+  "category": "betting",
+  "template": "value-of-information",
+  "difficulty": 1,
+  "statement": "A block of stock is offered to you at $90. You believe it is worth either $120 or $70, each with probability \\(1/2\\). You are risk neutral, and you may buy or pass.\n\nBefore deciding you can pay an analyst who will tell you the true value for certain. What is the most you should pay for that?",
+  "hints": [
+    "The information is worth something only if it changes what you do. First work out what you would do, and expect to earn, without it.",
+    "Without information: buying is worth \\(95 - 90 = +5\\) on average, so you buy. With information: you buy only when the value is 120.",
+    "With information you earn \\(30\\) half the time and \\(0\\) otherwise. Compare with the \\(+5\\) you get anyway."
+  ],
+  "answer": {
+    "text": "\\$10",
+    "value": 10
+  },
+  "solution": "**Without the analyst.** The stock is worth \\(\\tfrac12(120) + \\tfrac12(70) = 95\\) on average, so buying at 90 has expected profit \\(+5\\). Passing earns 0. You buy and expect \\(+5\\).\n\n**With the analyst.** If the value is 120 you buy and make 30. If it is 70 you pass and make 0. Expected profit: \\(\\tfrac12(30) = 15\\).\n\nThe information raises your expected profit from 5 to 15, so it is worth at most \\(\\$10\\).\n\nAnother way to see the 10: the information changes your action only when the value is 70, where it saves you a loss of 20, and that happens half the time.",
+  "cue": "You can pay to learn something before acting. Value of information is the expected payoff when acting *after* learning minus the expected payoff of your best action now. It is zero unless some answer would change your action.",
+  "verify": "verify/bet-04-look-before-you-buy.py"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "prob-03-largest-of-four-dice",
+  "title": "Largest of four dice",
+  "category": "probability",
+  "template": "extremes-via-cdf",
+  "difficulty": 1,
+  "statement": "Four fair six-sided dice are rolled. What is the probability that the largest value showing is exactly 5?",
+  "hints": [
+    "'The largest is exactly 5' is awkward directly. 'The largest is at most 5' is easy.",
+    "The largest is at most \\(k\\) exactly when all four dice are at most \\(k\\), which has probability \\((k/6)^4\\).",
+    "\\(P(\\max = 5) = P(\\max \\le 5) - P(\\max \\le 4)\\)."
+  ],
+  "answer": {
+    "text": "\\(\\dfrac{5^4 - 4^4}{6^4} = \\dfrac{369}{1296} = \\dfrac{41}{144} \\approx 0.285\\)",
+    "value": "41/144"
+  },
+  "solution": "The largest value is at most \\(k\\) exactly when every die is at most \\(k\\), so \\(P(\\max \\le k) = (k/6)^4\\).\n\n\\[ P(\\max = 5) = \\left(\\tfrac56\\right)^4 - \\left(\\tfrac46\\right)^4 = \\frac{625 - 256}{1296} = \\frac{41}{144}. \\]",
+  "cue": "A question about the *largest* or *smallest* of several independent draws. 'Max at most \\(k\\)' means 'all at most \\(k\\)', which is a product. Difference the CDF to get 'exactly'.",
+  "verify": "verify/prob-03-largest-of-four-dice.py"
+}

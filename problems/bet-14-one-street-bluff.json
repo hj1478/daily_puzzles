@@ -1,0 +1,24 @@
+{
+  "id": "bet-14-one-street-bluff",
+  "title": "A one-street bluffing game",
+  "category": "betting",
+  "template": "indifference-mixing",
+  "difficulty": 3,
+  "statement": "There is $2 in the pot. You are dealt a card that is a winner with probability \\(1/2\\) and a loser otherwise. You see it; your opponent does not.\n\nYou may **check**, in which case the pot goes to you if you hold the winner and to your opponent if you hold the loser. Or you may **bet** $1. If you bet, the opponent either **folds**, and you take the pot, or **calls** by putting in $1, after which the holder of the better hand takes the pot and both bets.\n\nCount your result as your net gain from this point on: for example \\(+2\\) if you take the pot uncontested, \\(+3\\) if you bet and are called with the winner, \\(-1\\) if you bet and are called with the loser.\n\nWith best play on both sides: (a) how often should you bet when you hold the loser, (b) how often should the opponent call a bet, and (c) what is your expected gain?",
+  "hints": [
+    "With the winner you should always bet. The questions are how often to bluff, and how often the opponent should call. Each side's frequency is set by making the *other* side indifferent.",
+    "Your bluffing frequency \\(\\beta\\) must make the opponent indifferent between calling and folding. Calling wins them 3 against a bluff and loses 1 against the winner; they face bluffs and winners in the ratio \\(\\beta : 1\\).",
+    "\\(3\\beta = 1\\) gives \\(\\beta = 1/3\\). The opponent's calling frequency \\(c\\) must make you indifferent between bluffing and checking the loser: \\(2(1 - c) - c = 0\\)."
+  ],
+  "answer": {
+    "text": "(a) Bluff with \\(1/3\\) of your losers. (b) The opponent calls \\(2/3\\) of the time. (c) You gain \\(\\$4/3\\) on average, against \\$1 if you never bluffed.",
+    "value": {
+      "bluff_frequency": "1/3",
+      "call_frequency": "2/3",
+      "game_value": "4/3"
+    }
+  },
+  "solution": "With the winner, betting is at least as good as checking whatever the opponent does, so always bet it. Let \\(\\beta\\) be the probability that you bet the loser and \\(c\\) the probability that the opponent calls.\n\n**Your bluffing frequency.** When you bet, you hold the winner or a bluff in the ratio \\(1 : \\beta\\). The opponent's call gains 3 against a bluff (the pot and your bet) and loses 1 against the winner. They are indifferent when \\(3\\beta = 1\\), so \\(\\beta = \\tfrac13\\). Bluff more and they always call; bluff less and they always fold.\n\n**Their calling frequency.** Bluffing with the loser gains you 2 when they fold and loses 1 when they call: \\(2(1 - c) - c\\). Checking the loser gains 0. You are indifferent when \\(2 - 3c = 0\\), so \\(c = \\tfrac23\\).\n\n**Value.** With the winner you gain \\(2(1 - c) + 3c = 2 + c = \\tfrac83\\). With the loser you gain 0 on average (you are indifferent). So your expected gain is \\(\\tfrac12 \\cdot \\tfrac83 = \\tfrac43\\).\n\nIf you never bluffed, the opponent would fold to every bet and you would gain only \\(\\tfrac12 \\cdot 2 = 1\\). The bluffs earn nothing themselves; they are what gets your winning hands paid.\n\nThe ratios generalize: with pot \\(P\\) and bet \\(B\\), bluff \\(B\\) times for every \\(P + B\\) value bets, and the caller calls with probability \\(P/(P + B)\\).",
+  "cue": "A betting game with hidden information where either side could be exploited by being predictable. Each player's frequency is fixed by the *other* player's indifference: bluff enough to make calling break even, call enough to make bluffing break even.",
+  "verify": "verify/bet-14-one-street-bluff.py"
+}

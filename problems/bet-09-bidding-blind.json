@@ -1,0 +1,23 @@
+{
+  "id": "bet-09-bidding-blind",
+  "title": "Bidding blind for a company",
+  "category": "betting",
+  "template": "adverse-selection",
+  "difficulty": 2,
+  "statement": "A company is worth \\(V\\) million dollars to its current owner, where \\(V\\) is uniformly distributed between 0 and 100. The owner knows \\(V\\); you do not. Under your management it would be worth \\(V + 30\\).\n\nYou make a single take-it-or-leave-it bid \\(b\\). The owner accepts exactly when \\(b \\ge V\\).\n\nWhich bid maximizes your expected profit, and what is that expected profit (in millions)?",
+  "hints": [
+    "On average the company is worth \\(50 + 30 = 80\\) to you. Why is bidding anything near that a mistake?",
+    "Your bid is accepted only when \\(V \\le b\\). Given acceptance, \\(V\\) is uniform on \\([0, b]\\), so the company is worth \\(b/2 + 30\\) to you on average, not 80.",
+    "Expected profit is \\(P(\\text{accept}) \\times (\\text{value given acceptance} - b) = \\frac{b}{100}\\left(30 - \\frac{b}{2}\\right)\\). Maximize over \\(b\\)."
+  ],
+  "answer": {
+    "text": "Bid 30 (million), for an expected profit of \\(4.5\\) million.",
+    "value": {
+      "bid": 30,
+      "expected_profit": "9/2"
+    }
+  },
+  "solution": "A bid of \\(b\\) is accepted with probability \\(b/100\\). When it is accepted you learn something: \\(V \\le b\\). Conditional on that, \\(V\\) averages \\(b/2\\), so the company is worth \\(b/2 + 30\\) to you and your profit is \\(30 - b/2\\).\n\n\\[ \\text{Expected profit} = \\frac{b}{100}\\left(30 - \\frac{b}{2}\\right) = \\frac{30b - b^2/2}{100}. \\]\n\nThe derivative \\(30 - b\\) vanishes at \\(b = 30\\), giving \\(\\frac{30}{100} \\times 15 = 4.5\\).\n\nNotice that any bid above 60 loses money on average, even though the company is always worth 30 more to you than to the owner. The owner sells only when your bid is too high.",
+  "cue": "The other side knows more than you and *chooses* whether to trade. Evaluate the asset conditional on your offer being accepted, not unconditionally: acceptance is bad news.",
+  "verify": "verify/bet-09-bidding-blind.py"
+}

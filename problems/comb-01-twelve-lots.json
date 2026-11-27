@@ -1,0 +1,20 @@
+{
+  "id": "comb-01-twelve-lots",
+  "title": "Twelve lots, four traders",
+  "category": "combinatorics",
+  "template": "stars-and-bars",
+  "difficulty": 1,
+  "statement": "Twelve identical lots are to be allocated among four traders. Every trader must receive at least two lots.\n\nIn how many ways can this be done? (Only the number each trader receives matters.)",
+  "hints": [
+    "The lots are identical and the traders are not. You are counting solutions of \\(x_1 + x_2 + x_3 + x_4 = 12\\) with each \\(x_i \\ge 2\\).",
+    "Hand out the compulsory two lots to each trader first. How many lots are left, and are there any restrictions on them?",
+    "Four lots remain, to be shared freely among four traders: arrange 4 stars and 3 bars."
+  ],
+  "answer": {
+    "text": "\\(\\binom{7}{3} = 35\\)",
+    "value": 35
+  },
+  "solution": "Give each trader the required 2 lots. That uses 8 and leaves 4, which can be shared with no restriction.\n\nSharing 4 identical lots among 4 traders is the same as arranging 4 stars and 3 bars in a row: the bars cut the stars into four groups. There are \\(\\binom{7}{3} = 35\\) arrangements.",
+  "cue": "*Identical* items go to *distinct* recipients, so only the counts matter. Remove any minimums first, then count arrangements of stars and bars.",
+  "verify": "verify/comb-01-twelve-lots.py"
+}

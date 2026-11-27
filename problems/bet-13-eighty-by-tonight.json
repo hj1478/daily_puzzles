@@ -1,0 +1,20 @@
+{
+  "id": "bet-13-eighty-by-tonight",
+  "title": "Eighty dollars by tonight",
+  "category": "betting",
+  "template": "bold-play",
+  "difficulty": 3,
+  "statement": "You have $30 and need $80 by tonight; any smaller amount is worthless to you. The only way to get it is a casino game that pays even money and that you win with probability \\(0.4\\) each time, independently. You may bet any multiple of $10 that you hold, as many times as you like.\n\nWhat is the largest probability of reaching $80 that any strategy can achieve?",
+  "hints": [
+    "The game is unfavourable, so the more total money you put through it, the more you expect to lose. Which kind of strategy keeps the total action small?",
+    "Try 'bold play': always bet everything you have, or just enough to reach $80 if that is less. Work out the probability of success from $40 and from $60 first.",
+    "From 40: bet 40, success \\(0.4\\). From 60: bet 20, reaching 80 or falling to 40, so \\(0.4 + 0.6 \\times 0.4 = 0.64\\). From 30: bet 30, reaching 60 or 0."
+  ],
+  "answer": {
+    "text": "\\(0.4 \\times 0.64 = 0.256\\), by bold play. Betting \\$10 at a time would succeed less than 10% of the time.",
+    "value": "32/125"
+  },
+  "solution": "In an unfavourable game every dollar wagered loses money on average, so you want to reach the target with as little total wagering as possible. That means large bets: stake everything, or just enough to reach the target if that is less.\n\nLet \\(P(x)\\) be the success probability from \\(x\\) dollars under this bold strategy.\n\n\\(P(40) = 0.4\\) (bet 40, win or bust).\n\n\\(P(60) = 0.4 + 0.6\\,P(40) = 0.64\\) (bet 20: reach 80, or fall to 40).\n\n\\(P(30) = 0.4\\,P(60) = 0.256\\) (bet 30: reach 60, or bust).\n\nNo strategy does better; a check over every possible staking plan on the \\$10 grid confirms that \\(0.256\\) is the maximum. (Bold play is not the only way to achieve it: betting \\$10 first from \\$30 also gives \\(0.256\\).)\n\nCompare timid play, betting \\$10 every time. That is gambler's ruin with \\(q/p = 1.5\\): \\(\\frac{1.5^3 - 1}{1.5^8 - 1} \\approx 0.096\\). Small bets let the house edge grind you down.",
+  "cue": "You must reach a fixed target in a game with *negative* expectation. Variance is your friend: bet big to minimise the amount of money exposed to the edge. In a favourable game the logic reverses.",
+  "verify": "verify/bet-13-eighty-by-tonight.py"
+}

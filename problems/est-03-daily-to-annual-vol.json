@@ -1,0 +1,22 @@
+{
+  "id": "est-03-daily-to-annual-vol",
+  "title": "From daily to annual volatility",
+  "category": "estimation",
+  "template": "sqrt-scaling",
+  "difficulty": 1,
+  "statement": "A stock's daily returns have a standard deviation of 1.2% and are roughly independent from day to day. There are 252 trading days in a year.\n\nEstimate the standard deviation of its annual return, without a calculator. Give your answer as a percentage.",
+  "hints": [
+    "When independent returns are added, what adds: the standard deviations or the variances?",
+    "Variances add, so the annual variance is 252 times the daily variance and the standard deviation scales by \\(\\sqrt{252}\\).",
+    "\\(\\sqrt{252}\\) is just under \\(\\sqrt{256} = 16\\)."
+  ],
+  "answer": {
+    "text": "About 19% (\\(1.2\\% \\times \\sqrt{252} \\approx 19.05\\%\\)).",
+    "value": 0.19049409439665055,
+    "estimate": 0.192,
+    "accept": 0.05
+  },
+  "solution": "The annual return is (approximately) the sum of 252 independent daily returns. Variances of independent quantities add, so\n\n\\[ \\sigma_{\\text{year}} = \\sigma_{\\text{day}} \\sqrt{252}. \\]\n\n\\(\\sqrt{252} \\approx 16\\) (since \\(16^2 = 256\\)), so \\(\\sigma_{\\text{year}} \\approx 1.2\\% \\times 16 = 19.2\\%\\). More precisely \\(\\sqrt{252} = 15.87\\), giving \\(19.05\\%\\).\n\nThe rule of thumb: daily volatility times 16 is annual volatility.",
+  "cue": "A risk number is quoted for one period and needed for another. Independent risks add in variance, so standard deviation scales with the *square root* of time.",
+  "verify": "verify/est-03-daily-to-annual-vol.py"
+}

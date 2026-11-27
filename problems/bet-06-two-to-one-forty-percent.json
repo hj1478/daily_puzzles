@@ -1,0 +1,23 @@
+{
+  "id": "bet-06-two-to-one-forty-percent",
+  "title": "Two to one at forty percent",
+  "category": "betting",
+  "template": "kelly",
+  "difficulty": 2,
+  "statement": "You can repeatedly make a bet that pays 2-to-1 (stake 1, profit 2 if you win, lose the stake otherwise). You win each bet independently with probability \\(0.4\\).\n\nWhat fraction of your bankroll should you stake each time to maximize its long-run growth rate, and what is that growth rate per bet (the expected logarithm of the bankroll multiplier)?",
+  "hints": [
+    "Staking a fraction \\(f\\) multiplies your bankroll by \\(1 + 2f\\) with probability \\(0.4\\) and by \\(1 - f\\) with probability \\(0.6\\). Long-run growth is governed by the expected logarithm of that multiplier.",
+    "Maximize \\(g(f) = 0.4\\ln(1 + 2f) + 0.6\\ln(1 - f)\\). Differentiate and set to zero.",
+    "\\(\\frac{0.8}{1 + 2f} = \\frac{0.6}{1 - f}\\). In general \\(f^* = \\frac{bp - q}{b}\\): the edge divided by the odds."
+  ],
+  "answer": {
+    "text": "Stake 10% of the bankroll. Growth rate \\(0.4\\ln 1.2 + 0.6\\ln 0.9 \\approx 0.0097\\) per bet, just under 1%.",
+    "value": {
+      "kelly_fraction": "1/10",
+      "growth_per_bet": 0.00971231332288608
+    }
+  },
+  "solution": "With fraction \\(f\\) staked, the bankroll is multiplied by \\(1 + 2f\\) on a win and \\(1 - f\\) on a loss. Over many bets it grows like \\(e^{n\\,g(f)}\\) where\n\n\\[ g(f) = 0.4\\ln(1 + 2f) + 0.6\\ln(1 - f). \\]\n\nSetting \\(g'(f) = \\frac{0.8}{1 + 2f} - \\frac{0.6}{1 - f} = 0\\) gives \\(0.8(1 - f) = 0.6(1 + 2f)\\), so \\(f = 0.1\\).\n\nThis is the Kelly formula \\(f^* = \\frac{bp - q}{b} = \\frac{2(0.4) - 0.6}{2} = \\frac{0.2}{2}\\): expected profit per unit staked, divided by the odds.\n\nGrowth rate: \\(g(0.1) = 0.4\\ln 1.2 + 0.6\\ln 0.9 \\approx 0.0729 - 0.0632 = 0.0097\\) per bet. The edge is 20% per dollar staked, yet the best achievable growth is under 1% per bet, because you can only afford to stake a tenth of your bankroll.",
+  "cue": "A favourable bet can be repeated and you choose what *fraction* of wealth to stake. Maximize expected log wealth: \\(f^* = \\text{edge} / \\text{odds} = (bp - q)/b\\).",
+  "verify": "verify/bet-06-two-to-one-forty-percent.py"
+}

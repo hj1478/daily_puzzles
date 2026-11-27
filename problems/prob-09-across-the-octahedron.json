@@ -1,0 +1,20 @@
+{
+  "id": "prob-09-across-the-octahedron",
+  "title": "Across the octahedron",
+  "category": "probability",
+  "template": "first-step-analysis",
+  "difficulty": 2,
+  "statement": "A regular octahedron has 6 vertices. Each vertex is joined by an edge to 4 others; the one vertex it is not joined to is its *opposite*.\n\nA token starts at a vertex. Every second it moves along an edge to one of the 4 neighbouring vertices, chosen uniformly at random. What is the expected number of seconds until it first reaches the vertex opposite to where it started?",
+  "hints": [
+    "Six vertices, but you do not need six unknowns. How many genuinely different positions are there relative to the target?",
+    "Relative to the target there are two kinds of position: the start (opposite the target) and the four 'equator' vertices, which are all adjacent to the target. Call the expected times \\(s\\) and \\(m\\).",
+    "From the start every move lands on the equator: \\(s = 1 + m\\). From the equator: \\(m = 1 + \\tfrac14 \\cdot 0 + \\tfrac14 s + \\tfrac12 m\\)."
+  ],
+  "answer": {
+    "text": "6 seconds",
+    "value": 6
+  },
+  "solution": "Group the vertices by their relation to the target: the target itself, the four vertices adjacent to it (the 'equator'), and the start, which is opposite the target. Let \\(s\\) and \\(m\\) be the expected times from the start and from an equator vertex.\n\nFrom the start, all 4 neighbours are on the equator, so \\(s = 1 + m\\).\n\nAn equator vertex has 4 neighbours: the target, the start, and 2 other equator vertices. So \\(m = 1 + \\tfrac14(0) + \\tfrac14 s + \\tfrac12 m\\).\n\nSubstituting \\(s = 1 + m\\): \\(\\tfrac12 m = 1 + \\tfrac14(1 + m)\\), so \\(\\tfrac14 m = \\tfrac54\\) and \\(m = 5\\). Then \\(s = 6\\).",
+  "cue": "A random walk on a symmetric graph and a question about a hitting time. Merge positions that are equivalent by symmetry into a few states, then write one equation per state.",
+  "verify": "verify/prob-09-across-the-octahedron.py"
+}

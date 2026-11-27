@@ -1,0 +1,22 @@
+{
+  "id": "est-04-no-typos",
+  "title": "A manuscript without typos",
+  "category": "estimation",
+  "template": "poisson-approximation",
+  "difficulty": 1,
+  "statement": "A manuscript has 500 pages. Each page independently contains a typo with probability \\(1/250\\).\n\nEstimate the probability that the manuscript has no typos at all.",
+  "hints": [
+    "The exact answer is \\((1 - 1/250)^{500}\\). You should not need to multiply that out.",
+    "\\((1 - 1/n)^n \\approx e^{-1}\\) for large \\(n\\). Rewrite the exponent in terms of \\(n = 250\\).",
+    "\\(\\left[(1 - 1/250)^{250}\\right]^2 \\approx e^{-2}\\), and \\(e^2 \\approx 7.4\\)."
+  ],
+  "answer": {
+    "text": "About \\(e^{-2} \\approx 0.135\\), roughly 1 in 7.4.",
+    "value": 0.13479358121064025,
+    "estimate": 0.1353,
+    "accept": 0.05
+  },
+  "solution": "The expected number of typos is \\(500 \\times \\tfrac{1}{250} = 2\\). Many independent chances, each small, means the number of typos is approximately Poisson with mean 2, so\n\n\\[ P(\\text{none}) \\approx e^{-2} \\approx 0.135. \\]\n\nDirectly: \\((1 - 1/250)^{500} = \\left[(1 - 1/250)^{250}\\right]^2 \\approx (e^{-1})^2\\). The exact value is \\(0.1348\\).",
+  "cue": "Many independent trials, each with a small probability, and a question about the count of successes (often 'none' or 'at least one'). The count is nearly Poisson with mean \\(np\\), so \\(P(\\text{none}) \\approx e^{-np}\\).",
+  "verify": "verify/est-04-no-typos.py"
+}

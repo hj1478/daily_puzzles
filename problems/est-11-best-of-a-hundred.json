@@ -1,0 +1,22 @@
+{
+  "id": "est-11-best-of-a-hundred",
+  "title": "Best of a hundred",
+  "category": "estimation",
+  "template": "first-moment-threshold",
+  "difficulty": 3,
+  "statement": "You draw 100 independent standard normal values. Estimate the expected value of the largest one. Aim to be within 10%.\n\nYou may use \\(P(Z > 2.33) = 0.01\\) and the standard normal density \\(\\varphi(2.33) \\approx 0.027\\).",
+  "hints": [
+    "Where is the largest of 100 draws typically found? Think about how many draws you expect above a level \\(x\\).",
+    "The expected number of draws above \\(x\\) is \\(100\\,P(Z > x)\\). The maximum sits near the level where this equals 1, which is \\(x \\approx 2.33\\).",
+    "That level is a little low for the mean: the maximum exceeds 2.33 with probability \\(1 - 0.99^{100} \\approx 63\\%\\). The overshoot has scale \\(\\frac{1}{100\\,\\varphi(2.33)} \\approx 0.37\\); add about \\(0.58\\) of that."
+  ],
+  "answer": {
+    "text": "About \\(2.5\\) (exact: \\(2.508\\)).",
+    "value": 2.507593626843829,
+    "estimate": 2.54,
+    "accept": 0.1
+  },
+  "solution": "**First pass.** The expected number of draws above \\(x\\) is \\(100\\,P(Z > x)\\). The largest draw lives near the level where that count is 1: \\(P(Z > x) = 0.01\\), so \\(x \\approx 2.33\\). This is already within 10%.\n\n**Refinement.** The maximum exceeds 2.33 with probability \\(1 - 0.99^{100} \\approx 1 - e^{-1} = 63\\%\\), so 2.33 is below the middle of its distribution. Near that level the expected count above \\(x\\) falls off like \\(\\exp(-(x - 2.33)/s)\\) with \\(s = \\frac{1}{100\\,\\varphi(2.33)} \\approx 0.37\\), which makes the maximum approximately Gumbel with location 2.33 and scale \\(s\\). A Gumbel variable has mean location \\(+\\,0.577 \\times\\) scale:\n\n\\[ E[\\max] \\approx 2.33 + 0.577 \\times 0.37 \\approx 2.54. \\]\n\nThe exact value is \\(2.508\\). The popular formula \\(\\sqrt{2 \\ln n} = 3.03\\) is an upper bound and is 20% too high at \\(n = 100\\).",
+  "cue": "The largest (or rarest) of many independent draws. It sits where the *expected number* of draws beyond that level is about one: solve \\(n\\,P(X > x) = 1\\).",
+  "verify": "verify/est-11-best-of-a-hundred.py"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "est-13-serial-numbers",
+  "title": "Serial numbers",
+  "category": "estimation",
+  "template": "uniform-spacings",
+  "difficulty": 3,
+  "statement": "A competitor numbers its devices \\(1, 2, 3, \\dots\\) in order of production. You buy 5 of them at random from the market (all different) and the largest serial number among them is 60.\n\nGive a sensible estimate of the total number of devices produced, and justify why it is better than simply answering 60.",
+  "hints": [
+    "Sixty is certainly too low on average: the largest of your five serials can never exceed the total and usually falls short of it. By how much, typically?",
+    "Your five serials split the unseen numbers into gaps: below the smallest, between consecutive ones, and above the largest. By symmetry, how do the average sizes of these gaps compare?",
+    "There are 55 unseen numbers below your maximum, spread over 5 gaps: 11 per gap on average. The gap above the maximum should be about the same."
+  ],
+  "answer": {
+    "text": "About 71: the sample maximum plus the average gap, \\(60 + \\tfrac{60 - 5}{5} = 71\\).",
+    "value": 71,
+    "estimate": 71,
+    "accept": 0.1
+  },
+  "solution": "If \\(N\\) devices exist, the five sampled serials cut the other \\(N - 5\\) numbers into six gaps: one below the smallest serial, four between neighbours, and one above the largest. By symmetry all six gaps have the same expected size.\n\nYou can observe five of those gaps. Below the maximum of 60 there are \\(60 - 5 = 55\\) unseen numbers in 5 gaps, an average of 11. Estimating the unseen sixth gap (above the maximum) by the same amount gives\n\n\\[ \\hat N = 60 + 11 = 71. \\]\n\nIn general \\(\\hat N = m\\left(1 + \\tfrac1k\\right) - 1\\) for a sample of size \\(k\\) with maximum \\(m\\). This estimator is unbiased: \\(E[m] = \\frac{k(N + 1)}{k + 1}\\), so \\(E[\\hat N] = N\\). Check: if \\(N\\) really is 71, the expected maximum of five serials is \\(\\tfrac56 \\cdot 72 = 60\\).\n\nAnswering 60 is the most likely single value but it is never too high and almost always too low.",
+  "cue": "You see the largest of a few values sampled from \\(1..N\\) and must estimate \\(N\\). The sample points cut the range into gaps that are equal on average; add one average gap beyond the maximum.",
+  "verify": "verify/est-13-serial-numbers.py"
+}

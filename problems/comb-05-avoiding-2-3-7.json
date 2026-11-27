@@ -1,0 +1,20 @@
+{
+  "id": "comb-05-avoiding-2-3-7",
+  "title": "Avoiding 2, 3 and 7",
+  "category": "combinatorics",
+  "template": "inclusion-exclusion",
+  "difficulty": 1,
+  "statement": "How many whole numbers from 1 to 1000 are divisible by none of 2, 3 and 7?",
+  "hints": [
+    "Count the numbers divisible by at least one of 2, 3, 7 and subtract from 1000. The three sets overlap.",
+    "Add the multiples of 2, of 3 and of 7; subtract the multiples of 6, 14 and 21; add back the multiples of 42.",
+    "\\(500 + 333 + 142 - 166 - 71 - 47 + 23\\)."
+  ],
+  "answer": {
+    "text": "286",
+    "value": 286
+  },
+  "solution": "Let \\(A_d\\) be the multiples of \\(d\\) up to 1000, so \\(|A_d| = \\lfloor 1000/d \\rfloor\\). By inclusion-exclusion the number divisible by at least one of 2, 3, 7 is\n\n\\[ (500 + 333 + 142) - (166 + 71 + 47) + 23 = 975 - 284 + 23 = 714. \\]\n\nSo \\(1000 - 714 = 286\\) numbers are divisible by none of them.\n\nSanity check: the fraction should be near \\(\\tfrac12 \\cdot \\tfrac23 \\cdot \\tfrac67 = \\tfrac27 \\approx 0.2857\\).",
+  "cue": "You need the size of a union (or of 'none of these') where the individual sets and their intersections are easy to count but overlap. Alternate signs over the intersections.",
+  "verify": "verify/comb-05-avoiding-2-3-7.py"
+}

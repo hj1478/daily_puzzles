@@ -1,0 +1,22 @@
+{
+  "id": "est-08-sixty-heads-or-more",
+  "title": "Sixty heads or more",
+  "category": "estimation",
+  "template": "normal-approximation",
+  "difficulty": 2,
+  "statement": "A fair coin is flipped 100 times. Estimate the probability of getting 60 or more heads. Aim to be within 10% of the true value.\n\nYou may use these standard normal tail values: \\(P(Z > 1.8) = 0.0359\\), \\(P(Z > 1.9) = 0.0287\\), \\(P(Z > 2.0) = 0.0228\\).",
+  "hints": [
+    "The number of heads has mean 50 and standard deviation 5. How many standard deviations above the mean is the event?",
+    "Careful: \\(z = (60 - 50)/5 = 2.0\\) gives 0.0228, which is about 20% too low. The count is a whole number and the normal curve is continuous.",
+    "'60 or more' for a whole-number count corresponds to 'above 59.5' on the continuous scale: \\(z = 9.5/5 = 1.9\\)."
+  ],
+  "answer": {
+    "text": "About \\(0.028\\) to \\(0.029\\) (exact: \\(0.02844\\)).",
+    "value": 0.028443966820490395,
+    "estimate": 0.0287,
+    "accept": 0.1
+  },
+  "solution": "The number of heads has mean 50 and standard deviation \\(\\sqrt{100}/2 = 5\\), and is approximately normal.\n\nThe count takes whole-number values, so the bar for 60 on a histogram covers 59.5 to 60.5. '60 or more' therefore starts at 59.5:\n\n\\[ P(X \\ge 60) \\approx P\\!\\left(Z > \\frac{59.5 - 50}{5}\\right) = P(Z > 1.9) = 0.0287. \\]\n\nThe exact binomial tail is \\(0.02844\\), so the estimate is within 1%. Skipping the half-unit correction gives \\(P(Z > 2) = 0.0228\\), which is 20% off.",
+  "cue": "A tail probability for a *whole-number* count that is roughly normal. Standardize, but shift the boundary by half a unit first; out in the tail that correction changes the answer materially.",
+  "verify": "verify/est-08-sixty-heads-or-more.py"
+}

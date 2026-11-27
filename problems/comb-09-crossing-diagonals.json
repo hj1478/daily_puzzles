@@ -1,0 +1,20 @@
+{
+  "id": "comb-09-crossing-diagonals",
+  "title": "Crossing diagonals",
+  "category": "combinatorics",
+  "template": "bijection",
+  "difficulty": 2,
+  "statement": "All the diagonals of a convex 9-sided polygon are drawn. The polygon is in general position: no three diagonals pass through the same interior point.\n\nAt how many points inside the polygon do two diagonals cross?",
+  "hints": [
+    "Counting diagonals and then pairs of diagonals is messy, because most pairs do not cross. What determines one crossing point?",
+    "Two crossing diagonals have four distinct endpoints. Given four vertices of the polygon, how many pairs of crossing diagonals do they produce?",
+    "Any four vertices form a convex quadrilateral whose two diagonals cross exactly once. So crossings correspond one-to-one with sets of four vertices."
+  ],
+  "answer": {
+    "text": "\\(\\binom{9}{4} = 126\\)",
+    "value": 126
+  },
+  "solution": "Every crossing point is the intersection of two diagonals, which together have four distinct endpoints. Conversely, any four vertices of the polygon form a convex quadrilateral, and its two diagonals cross at exactly one interior point. Because no three diagonals are concurrent, different sets of four vertices give different points.\n\nSo crossing points are in one-to-one correspondence with 4-element sets of vertices, and there are \\(\\binom{9}{4} = 126\\) of them.",
+  "cue": "The objects are awkward to count directly, but each is *determined by* a simple choice (here, four vertices). Find that correspondence and count the simple thing.",
+  "verify": "verify/comb-09-crossing-diagonals.py"
+}

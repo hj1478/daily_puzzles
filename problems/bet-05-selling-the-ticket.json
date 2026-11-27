@@ -1,0 +1,20 @@
+{
+  "id": "bet-05-selling-the-ticket",
+  "title": "Selling the ticket",
+  "category": "betting",
+  "template": "certainty-equivalent",
+  "difficulty": 1,
+  "statement": "You own a ticket that pays $100 if a fair coin lands heads and nothing if it lands tails. You have no other wealth, and your utility for ending up with \\(w\\) dollars is \\(\\sqrt{w}\\).\n\nWhat is the lowest price at which you would be willing to sell the ticket?",
+  "hints": [
+    "Not $50: that would be the answer if utility were linear in money. Compare *utilities*.",
+    "Keeping the ticket gives expected utility \\(\\tfrac12\\sqrt{100} + \\tfrac12\\sqrt{0}\\).",
+    "Selling for \\(c\\) gives utility \\(\\sqrt{c}\\) for sure. Solve \\(\\sqrt{c} = 5\\)."
+  ],
+  "answer": {
+    "text": "\\$25",
+    "value": 25
+  },
+  "solution": "Keeping the ticket gives expected utility \\(\\tfrac12\\sqrt{100} + \\tfrac12\\sqrt{0} = 5\\).\n\nSelling at price \\(c\\) gives a certain utility of \\(\\sqrt{c}\\). You are indifferent when \\(\\sqrt{c} = 5\\), that is \\(c = 25\\).\n\nSo you would accept any price above \\(\\$25\\), half the ticket's expected value. The gap between the expected value (50) and the certainty equivalent (25) is the risk premium, and it is large here because you have nothing else: with a concave utility, risk hurts most when it is big relative to wealth.",
+  "cue": "A risky payoff is to be compared with a sure amount by someone with a stated *utility function*. Compute expected utility, then invert the utility to find the sure amount that matches it.",
+  "verify": "verify/bet-05-selling-the-ticket.py"
+}

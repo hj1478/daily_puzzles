@@ -1,0 +1,20 @@
+{
+  "id": "bet-11-red-and-black",
+  "title": "Red pays, black costs",
+  "category": "betting",
+  "template": "backward-induction",
+  "difficulty": 3,
+  "statement": "A deck of 4 red and 4 black cards is shuffled. Cards are turned over one at a time. Each red card pays you $1 and each black card costs you $1. Before any card is turned you may stop, keeping whatever you have won or lost so far.\n\nYou are risk neutral. What is the game worth to you under the best stopping rule?",
+  "hints": [
+    "If you never stop you finish at exactly zero, so the option to stop is worth something. The state of the game is the number of red and black cards left.",
+    "Let \\(V(r, b)\\) be the expected *future* gain with \\(r\\) red and \\(b\\) black cards left, playing optimally. Then \\(V(r, b) = \\max\\!\\left(0,\\ \\tfrac{r}{r + b}\\,(1 + V(r - 1, b)) + \\tfrac{b}{r + b}\\,(-1 + V(r, b - 1))\\right)\\), with \\(V(0, b) = 0\\) and \\(V(r, 0) = r\\).",
+    "Fill in the table from small decks upward. \\(V(1,1) = \\tfrac12\\), \\(V(2,2) = \\tfrac23\\), \\(V(3,3) = \\tfrac{17}{20}\\). You need \\(V(3,4)\\) and \\(V(4,3)\\) for the last step."
+  ],
+  "answer": {
+    "text": "Exactly \\$1.",
+    "value": 1
+  },
+  "solution": "Let \\(V(r, b)\\) be the expected further gain with \\(r\\) red and \\(b\\) black cards remaining, under optimal play. Stopping is worth 0 from here on; continuing is worth the next card plus what follows:\n\n\\[ V(r, b) = \\max\\!\\left(0,\\ \\frac{r}{r + b}\\bigl(1 + V(r - 1, b)\\bigr) + \\frac{b}{r + b}\\bigl(-1 + V(r, b - 1)\\bigr)\\right). \\]\n\nBoundary values: \\(V(0, b) = 0\\) (only losses remain, so stop) and \\(V(r, 0) = r\\) (take all the reds).\n\nFilling in the table, with rows \\(r\\) and columns \\(b = 1, 2, 3, 4\\):\n\n\\(r = 1\\): \\(\\tfrac12,\\ 0,\\ 0,\\ 0\\)\n\n\\(r = 2\\): \\(\\tfrac43,\\ \\tfrac23,\\ \\tfrac15,\\ 0\\)\n\n\\(r = 3\\): \\(\\tfrac94,\\ \\tfrac32,\\ \\tfrac{17}{20},\\ \\tfrac{12}{35}\\)\n\n\\(r = 4\\): \\(\\tfrac{16}{5},\\ \\tfrac{12}{5},\\ \\tfrac{58}{35},\\ 1\\)\n\nFor the last entry: \\(V(4,4) = \\tfrac12\\left(1 + \\tfrac{12}{35}\\right) + \\tfrac12\\left(-1 + \\tfrac{58}{35}\\right) = \\tfrac12 \\cdot \\tfrac{47}{35} + \\tfrac12 \\cdot \\tfrac{23}{35} = 1\\).\n\nThe rule is to keep going whenever \\(V > 0\\), and to stop in the states where it is 0: for example after two reds in a row (2 red, 4 black left), where you are up \\$2 and the remaining deck is too black.",
+  "cue": "Sequential decisions with a small state (cards remaining, rounds left, current holdings) and an option to stop. Define the value of each state, and fill in the table from the terminal states backwards.",
+  "verify": "verify/bet-11-red-and-black.py"
+}

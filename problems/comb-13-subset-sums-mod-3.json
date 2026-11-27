@@ -1,0 +1,20 @@
+{
+  "id": "comb-13-subset-sums-mod-3",
+  "title": "Subset sums divisible by 3",
+  "category": "combinatorics",
+  "template": "roots-of-unity-filter",
+  "difficulty": 3,
+  "statement": "How many subsets of \\(\\{1, 2, \\dots, 12\\}\\) have a sum that is divisible by 3? Count the empty set, whose sum is 0.",
+  "hints": [
+    "The answer is close to \\(2^{12}/3\\) but not equal to it (that is not a whole number). You need a way to pick out the sums divisible by 3 from the generating function \\(\\prod_{k=1}^{12}(1 + x^k)\\).",
+    "If \\(\\omega\\) is a primitive cube root of unity, then \\(\\tfrac13\\left(f(1) + f(\\omega) + f(\\omega^2)\\right)\\) is the sum of the coefficients of \\(x^m\\) in \\(f\\) with \\(3 \\mid m\\).",
+    "The exponents \\(1..12\\) contain each residue mod 3 four times, so \\(f(\\omega) = \\left[(1 + 1)(1 + \\omega)(1 + \\omega^2)\\right]^4\\), and \\((1 + \\omega)(1 + \\omega^2) = 1\\)."
+  ],
+  "answer": {
+    "text": "\\(\\dfrac{2^{12} + 2 \\cdot 2^4}{3} = \\dfrac{4128}{3} = 1376\\)",
+    "value": 1376
+  },
+  "solution": "Let \\(f(x) = \\prod_{k=1}^{12} (1 + x^k)\\). The coefficient of \\(x^m\\) is the number of subsets with sum \\(m\\). With \\(\\omega = e^{2\\pi i/3}\\), the sum \\(1 + \\omega^m + \\omega^{2m}\\) is 3 when \\(3 \\mid m\\) and 0 otherwise, so the number we want is\n\n\\[ \\tfrac13\\left(f(1) + f(\\omega) + f(\\omega^2)\\right). \\]\n\n\\(f(1) = 2^{12} = 4096\\). For \\(f(\\omega)\\), the numbers 1 to 12 include each residue class mod 3 exactly four times, so\n\n\\[ f(\\omega) = \\left[(1 + \\omega)(1 + \\omega^2)(1 + 1)\\right]^4 = \\left[1 \\cdot 2\\right]^4 = 16, \\]\n\nusing \\((1 + \\omega)(1 + \\omega^2) = 1 + \\omega + \\omega^2 + \\omega^3 = 0 + 1 = 1\\). The same holds for \\(f(\\omega^2)\\).\n\nAnswer: \\(\\tfrac13(4096 + 16 + 16) = 1376\\).",
+  "cue": "You want to count objects whose total is *divisible by \\(m\\)*, and the totals are tracked by a product-form generating function. Evaluate it at the \\(m\\)-th roots of unity and average.",
+  "verify": "verify/comb-13-subset-sums-mod-3.py"
+}

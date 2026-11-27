@@ -374,6 +374,29 @@ async function main() {
     (await page2.$$eval('tbody tr td:last-child', (tds) => tds.every((td) => td.textContent.includes('hidden')))));
   await shot(page2, '09-browse');
 
+  // Every field of every problem must render: no KaTeX errors, no stray delimiters.
+  const renderReport = await page2.evaluate(async () => {
+    const { richText } = await import('./js/render.js');
+    const problems = await (await fetch('data/problems.json')).json();
+    const bad = [];
+    for (const p of problems) {
+      const fields = { statement: p.statement, solution: p.solution, cue: p.cue, answer: p.answer.text };
+      p.hints.forEach((t, i) => { fields[`hint ${i + 1}`] = t; });
+      for (const [name, text] of Object.entries(fields)) {
+        const div = document.createElement('div');
+        div.innerHTML = richText(text);
+        const shown = div.querySelectorAll('.katex-html');
+        const raw = [...div.childNodes].map((n) => n.cloneNode(true));
+        raw.forEach((n) => n.querySelectorAll && n.querySelectorAll('.katex').forEach((k) => k.remove()));
+        const plain = raw.map((n) => n.textContent).join(' ');
+        if (div.querySelector('.katex-error') || div.querySelector('[style*="color:#cc0000"]') || /\\[(\[)\]]|\\\$/.test(plain)) bad.push(`${p.id}: ${name}`);
+        void shown;
+      }
+    }
+    return { count: problems.length, bad };
+  });
+  check(`all ${renderReport.count} problems render without TeX errors`, renderReport.count >= 60 && renderReport.bad.length === 0, renderReport.bad.join(', '));
+
   const phone = await browser.newContext({ viewport: { width: 390, height: 800 } });
   const page3 = await newPage(phone);
   await go(page3, D0, `#/problem/${pid}`);

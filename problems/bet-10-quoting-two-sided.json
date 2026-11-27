@@ -1,0 +1,23 @@
+{
+  "id": "bet-10-quoting-two-sided",
+  "title": "Quoting against an informed trader",
+  "category": "betting",
+  "template": "adverse-selection",
+  "difficulty": 2,
+  "statement": "A stock is worth either $90 or $110, equally likely. A single trader will arrive. With probability \\(0.4\\) the trader knows the true value, and buys if it is 110 and sells if it is 90. With probability \\(0.6\\) the trader is uninformed and buys or sells with equal probability.\n\nYou must quote an ask (the price at which you sell one share) and a bid (the price at which you buy one share) before knowing which kind of trader arrives. What ask and bid give you zero expected profit on each side?",
+  "hints": [
+    "Quoting 100 on both sides loses money. Think about what a buy order tells you about the value.",
+    "Compute \\(P(\\text{buy} \\mid V = 110)\\) and \\(P(\\text{buy} \\mid V = 90)\\). The informed trader buys only in the first case.",
+    "\\(P(\\text{buy} \\mid 110) = 0.4 + 0.3 = 0.7\\) and \\(P(\\text{buy} \\mid 90) = 0.3\\). The break-even ask is \\(E[V \\mid \\text{buy}]\\)."
+  ],
+  "answer": {
+    "text": "Ask \\$104, bid \\$96: a spread of \\$8.",
+    "value": {
+      "ask": 104,
+      "bid": 96
+    }
+  },
+  "solution": "You break even on a sale when the ask equals the expected value of the stock *given that someone buys*.\n\nA buy comes from the informed trader only when \\(V = 110\\), and from the uninformed trader half the time regardless:\n\n\\[ P(\\text{buy} \\mid 110) = 0.4 + 0.6 \\times 0.5 = 0.7, \\qquad P(\\text{buy} \\mid 90) = 0.3. \\]\n\nThe two values are equally likely beforehand, so \\(P(V = 110 \\mid \\text{buy}) = 0.7\\) and\n\n\\[ \\text{ask} = E[V \\mid \\text{buy}] = 0.7(110) + 0.3(90) = 104. \\]\n\nBy symmetry \\(\\text{bid} = E[V \\mid \\text{sell}] = 96\\).\n\nThe spread of \\$8 is exactly what you need to earn from uninformed traders to cover your losses to informed ones. The more informed flow you face, the wider it must be: with only informed traders the quotes would be 110 and 90.",
+  "cue": "You quote a price and someone who may know more decides whether to hit it. Price each side at the expected value *given that side trades*: \\(\\text{ask} = E[V \\mid \\text{buy}]\\), \\(\\text{bid} = E[V \\mid \\text{sell}]\\).",
+  "verify": "verify/bet-10-quoting-two-sided.py"
+}

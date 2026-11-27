@@ -1,0 +1,22 @@
+{
+  "id": "est-12-longest-run",
+  "title": "Longest run in a thousand flips",
+  "category": "estimation",
+  "template": "first-moment-threshold",
+  "difficulty": 3,
+  "statement": "A fair coin is flipped 1000 times. Estimate the expected length of the longest run of consecutive heads. Aim to be within 10%.",
+  "hints": [
+    "How many runs of heads of length at least \\(k\\) do you expect to see? The longest run is about the largest \\(k\\) for which that number is still around 1.",
+    "A run of at least \\(k\\) heads starts at a given flip if that flip is preceded by a tail and it and the next \\(k - 1\\) flips are heads: probability about \\(2^{-(k+1)}\\).",
+    "Solve \\(1000 \\cdot 2^{-(k+1)} = 1\\): \\(k = \\log_2 1000 - 1 \\approx 9\\)."
+  ],
+  "answer": {
+    "text": "About 9 (exact expectation: \\(9.30\\)).",
+    "value": 9.300056992362515,
+    "estimate": 8.97,
+    "accept": 0.1
+  },
+  "solution": "Count the runs of heads of length at least \\(k\\). Such a run begins at a given position when the previous flip is a tail and the next \\(k\\) flips are heads, which has probability \\(2^{-(k+1)}\\). With about 1000 possible starting positions the expected number of such runs is about \\(1000 \\cdot 2^{-(k+1)}\\).\n\nThe longest run is near the \\(k\\) where this expected number is 1:\n\n\\[ 2^{k+1} = 1000 \\quad\\Longrightarrow\\quad k = \\log_2 1000 - 1 \\approx 9.97 - 1 \\approx 9. \\]\n\nThe exact expected value is \\(9.30\\). The estimate is slightly low for the same reason as with any maximum: the distribution of the longest run is skewed to the right.\n\nUseful sanity check for data: 1000 fair flips with no run longer than 5 would be very suspicious.",
+  "cue": "The longest streak, largest gap or most extreme pattern in a long random sequence. Count how many occurrences of size \\(k\\) you expect and find the \\(k\\) where that count drops to about one.",
+  "verify": "verify/est-12-longest-run.py"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "est-14-matching-engine-queue",
+  "title": "Queue at the matching engine",
+  "category": "estimation",
+  "template": "steady-state-balance",
+  "difficulty": 3,
+  "statement": "Orders reach a matching engine at random, at an average rate of 9 per millisecond (a Poisson process). The engine handles one order at a time, and each takes an exponentially distributed time with mean \\(0.1\\) ms, so it can clear 10 per millisecond when busy. Orders that arrive while it is busy wait in line.\n\nIn the long run:\n\n(a) What is the average number of orders in the system (waiting or being handled)?\n\n(b) What is the average time from an order's arrival until it has been handled?",
+  "hints": [
+    "The engine is busy 90% of the time, but the queue is much longer than 0.9. Model the number of orders in the system as a chain that moves up at rate 9 and down at rate 10.",
+    "In steady state, the flow from \\(n\\) to \\(n + 1\\) equals the flow back: \\(9\\,\\pi_n = 10\\,\\pi_{n+1}\\). So \\(\\pi_n\\) is geometric with ratio \\(0.9\\).",
+    "\\(\\pi_n = 0.1 \\times 0.9^n\\), with mean \\(0.9/0.1\\). For (b), an arriving order finds on average that many orders ahead of it, each needing 0.1 ms, plus its own handling."
+  ],
+  "answer": {
+    "text": "(a) \\(\\dfrac{\\rho}{1 - \\rho} = 9\\) orders, with \\(\\rho = 0.9\\). (b) \\(\\dfrac{1}{10 - 9} = 1\\) ms.",
+    "value": {
+      "orders_in_system": 9,
+      "time_in_system_ms": 1
+    }
+  },
+  "solution": "Let \\(\\pi_n\\) be the long-run fraction of time with \\(n\\) orders in the system. The count goes up at rate \\(\\lambda = 9\\) and, when positive, down at rate \\(\\mu = 10\\).\n\n**Balance.** In steady state the rate of crossing from \\(n\\) to \\(n + 1\\) equals the rate of crossing back: \\(\\lambda \\pi_n = \\mu \\pi_{n+1}\\). So \\(\\pi_n = (1 - \\rho)\\rho^n\\) with \\(\\rho = \\lambda/\\mu = 0.9\\).\n\n(a) The mean of this geometric distribution is \\(\\frac{\\rho}{1 - \\rho} = 9\\) orders.\n\n(b) Poisson arrivals see the system in its steady state. An arriving order finds 9 orders ahead of it on average, each taking \\(0.1\\) ms (the one in progress too, by memorylessness), and then needs \\(0.1\\) ms itself: \\((9 + 1) \\times 0.1 = 1\\) ms. This agrees with \\(\\frac{1}{\\mu - \\lambda}\\) and with Little's law, \\(L = \\lambda W\\).\n\nThe spare capacity is only 10%, and the delay is ten times the handling time. At \\(\\rho = 0.99\\) it would be a hundred times.",
+  "cue": "A system that gains and loses items at given rates and is asked about its long-run behaviour. Write balance equations (flow up equals flow down across each cut) and solve for the stationary distribution. Watch for the \\(1/(1 - \\rho)\\) blow-up.",
+  "verify": "verify/est-14-matching-engine-queue.py"
+}

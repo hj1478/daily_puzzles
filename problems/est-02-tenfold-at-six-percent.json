@@ -1,0 +1,22 @@
+{
+  "id": "est-02-tenfold-at-six-percent",
+  "title": "Tenfold at six percent",
+  "category": "estimation",
+  "template": "compounding-logs",
+  "difficulty": 1,
+  "statement": "A fund compounds at 6% per year. Without a calculator, roughly how many years does it take to grow to ten times its starting value? Aim to be within 5%.",
+  "hints": [
+    "Start with something you can do in your head: how long does it take to double at 6%?",
+    "Rule of 72: doubling takes about \\(72/6 = 12\\) years. How many doublings make a factor of 10?",
+    "\\(2^{10} \\approx 10^3\\), so \\(10 \\approx 2^{10/3}\\): about \\(3.32\\) doublings."
+  ],
+  "answer": {
+    "text": "About 40 years (exactly \\(\\ln 10 / \\ln 1.06 \\approx 39.5\\)).",
+    "value": 39.51653063577151,
+    "estimate": 39.9,
+    "accept": 0.05
+  },
+  "solution": "By the rule of 72, money at 6% doubles in about \\(72/6 = 12\\) years.\n\nA factor of 10 is \\(\\log_2 10 \\approx 3.32\\) doublings (because \\(2^{10} \\approx 10^3\\) gives \\(\\log_2 10 \\approx 10/3\\)).\n\n\\(3.32 \\times 12 \\approx 40\\) years. The exact value is \\(\\ln 10 / \\ln 1.06 = 2.3026 / 0.05827 \\approx 39.5\\).\n\nWhy 72 works: the doubling time is \\(\\ln 2 / \\ln(1 + r) \\approx 0.693 / (r - r^2/2)\\), and for rates of a few percent that is close to \\(72/(100r)\\).",
+  "cue": "Growth at a fixed percentage and a question about 'how long until a multiple'. Work in doublings: 72 divided by the rate gives the doubling time, and \\(2^{10} \\approx 10^3\\) converts multiples to doublings.",
+  "verify": "verify/est-02-tenfold-at-six-percent.py"
+}

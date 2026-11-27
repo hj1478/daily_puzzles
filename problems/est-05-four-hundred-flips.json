@@ -1,0 +1,22 @@
+{
+  "id": "est-05-four-hundred-flips",
+  "title": "Four hundred flips",
+  "category": "estimation",
+  "template": "normal-approximation",
+  "difficulty": 1,
+  "statement": "A fair coin is flipped 400 times. Find a whole number \\(k\\) such that the number of heads lands between \\(200 - k\\) and \\(200 + k\\) (inclusive) about 95% of the time.",
+  "hints": [
+    "You need the standard deviation of the number of heads.",
+    "For \\(n\\) fair flips the variance is \\(n/4\\), so the standard deviation is \\(\\sqrt{n}/2 = 10\\).",
+    "A normal quantity falls within about 2 standard deviations of its mean 95% of the time."
+  ],
+  "answer": {
+    "text": "\\(k = 20\\): two standard deviations, where one standard deviation is \\(\\sqrt{400}/2 = 10\\).",
+    "value": 20,
+    "estimate": 20,
+    "accept": 0.1
+  },
+  "solution": "The number of heads has mean 200 and variance \\(400 \\cdot \\tfrac12 \\cdot \\tfrac12 = 100\\), so its standard deviation is 10.\n\nBy the central limit theorem the count is close to normal, and a normal variable is within 1.96 standard deviations of its mean 95% of the time. That gives \\(k \\approx 19.6\\), so \\(k = 20\\).\n\nExactly: \\(P(180 \\le \\text{heads} \\le 220) = 0.960\\), while \\(k = 19\\) gives \\(0.949\\). So 20 is the smallest whole number that reaches 95%.",
+  "cue": "A sum or count of many independent pieces and a question about a typical range or a tail. Get the mean and standard deviation, then use the normal rule: 68% within 1, 95% within 2, 99.7% within 3.",
+  "verify": "verify/est-05-four-hundred-flips.py"
+}

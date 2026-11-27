@@ -1,0 +1,20 @@
+{
+  "id": "prob-04-at-least-one-red",
+  "title": "At least one red chip",
+  "category": "probability",
+  "template": "conditioning",
+  "difficulty": 1,
+  "statement": "A bag holds 4 red chips and 8 black chips. You draw two chips without looking. A friend looks at both and tells you, truthfully, that at least one of them is red.\n\nWhat is the probability that both are red?",
+  "hints": [
+    "The friend's statement removes some of the equally likely pairs. Which ones remain?",
+    "There are \\(\\binom{12}{2} = 66\\) pairs. Count the pairs with at least one red by removing the all-black pairs.",
+    "Pairs with at least one red: \\(66 - \\binom{8}{2} = 38\\). Pairs with two reds: \\(\\binom{4}{2} = 6\\)."
+  ],
+  "answer": {
+    "text": "\\(6/38 = 3/19 \\approx 0.158\\)",
+    "value": "3/19"
+  },
+  "solution": "All \\(\\binom{12}{2} = 66\\) pairs are equally likely. The statement rules out the \\(\\binom{8}{2} = 28\\) all-black pairs and nothing else, leaving 38 pairs, still equally likely. Of these, \\(\\binom{4}{2} = 6\\) are two reds.\n\n\\[ P(\\text{both red} \\mid \\text{at least one red}) = \\frac{6}{38} = \\frac{3}{19}. \\]\n\nNote that this is not \\(3/11\\), the answer to 'the first chip is red, what about the second?'. 'At least one' is weaker information than 'this particular one'.",
+  "cue": "You are told that an event happened and outcomes were equally likely to begin with. Shrink the sample space to the outcomes consistent with what you were told, and count inside it.",
+  "verify": "verify/prob-04-at-least-one-red.py"
+}

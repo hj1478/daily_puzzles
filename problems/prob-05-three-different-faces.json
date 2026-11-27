@@ -1,0 +1,20 @@
+{
+  "id": "prob-05-three-different-faces",
+  "title": "Until three different faces",
+  "category": "probability",
+  "template": "waiting-times",
+  "difficulty": 1,
+  "statement": "A fair 8-sided die is rolled repeatedly until three different faces have appeared. What is the expected number of rolls?",
+  "hints": [
+    "Split the wait into stages: the wait for the first new face, then the second, then the third.",
+    "Once \\(k\\) different faces have been seen, each roll shows a new face with probability \\((8 - k)/8\\). The wait for a success with probability \\(p\\) has mean \\(1/p\\).",
+    "Add \\(1 + \\tfrac87 + \\tfrac86\\)."
+  ],
+  "answer": {
+    "text": "\\(1 + \\tfrac{8}{7} + \\tfrac{8}{6} = \\tfrac{73}{21} \\approx 3.48\\)",
+    "value": "73/21"
+  },
+  "solution": "The first roll always shows a new face: 1 roll. After that, a roll shows a second new face with probability \\(7/8\\), so the wait is \\(8/7\\) rolls on average. Then a third new face has probability \\(6/8\\) per roll, for a wait of \\(8/6\\).\n\nBy linearity the expected total is \\(1 + \\tfrac87 + \\tfrac86 = \\tfrac{73}{21}\\).",
+  "cue": "You wait for a collection of things to be completed, and the chance of progress depends only on how far along you are. Sum the geometric waits, \\(1/p\\) for each stage.",
+  "verify": "verify/prob-05-three-different-faces.py"
+}

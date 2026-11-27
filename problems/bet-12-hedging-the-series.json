@@ -1,0 +1,20 @@
+{
+  "id": "bet-12-hedging-the-series",
+  "title": "Betting the series one game at a time",
+  "category": "betting",
+  "template": "replication",
+  "difficulty": 3,
+  "statement": "Your team is about to play a best-of-five series: the first side to win three games takes it. You want a position that pays you +$100 if your team wins the series and −$100 if it loses.\n\nNobody will take a bet on the series as a whole. You can, however, bet any amount on each individual game at even money, choosing each stake after seeing the earlier results.\n\nHow much should you bet on game 1?",
+  "hints": [
+    "Not $100, and not $20. Think about what your position must be worth at each possible score, and work backwards from the end of the series.",
+    "Let \\(W(i, j)\\) be the amount you must be up when the score is \\(i\\) wins to \\(j\\) losses. At the end \\(W = \\pm 100\\). Even-money bets mean \\(W(i, j)\\) is the average of \\(W(i + 1, j)\\) and \\(W(i, j + 1)\\), and the stake needed is half their difference.",
+    "\\(W(1, 0) = 100 \\times (2P - 1)\\) where \\(P\\) is the chance of winning the series from 1-0 with fair games, which is \\(11/16\\). By symmetry \\(W(0, 1) = -W(1, 0)\\)."
+  ],
+  "answer": {
+    "text": "\\$37.50",
+    "value": "75/2"
+  },
+  "solution": "Let \\(W(i, j)\\) be the amount you need to be up when your team has \\(i\\) wins and \\(j\\) losses. The target fixes the end states: \\(W(3, j) = +100\\) and \\(W(i, 3) = -100\\).\n\nAt score \\((i, j)\\) a stake \\(s\\) on the next game moves you to \\(W + s\\) or \\(W - s\\). To arrive at the right amounts whatever happens you need\n\n\\[ W(i, j) = \\tfrac12\\bigl(W(i + 1, j) + W(i, j + 1)\\bigr), \\qquad s(i, j) = \\tfrac12\\bigl(W(i + 1, j) - W(i, j + 1)\\bigr). \\]\n\nSo \\(W(i, j)\\) is the expected final payoff as if every game were a fair coin flip: \\(W = 100\\,(2P - 1)\\) with \\(P\\) the probability of winning the series from that score.\n\nFrom 1-0 your team needs 2 wins before 3 losses. Imagine the remaining four games are all played: it wins the series when it wins at least 2 of them, which has probability \\(1 - \\tfrac{1 + 4}{16} = \\tfrac{11}{16}\\). So \\(W(1, 0) = 100 \\times \\tfrac{6}{16} = 37.5\\), and by symmetry \\(W(0, 1) = -37.5\\).\n\nStake on game 1: \\(\\tfrac12(37.5 - (-37.5)) = 37.50\\).\n\nNo view about who will win is used anywhere. The coin-flip probabilities come from the even-money odds, not from a belief about the teams.",
+  "cue": "You want a payoff that depends on a final outcome but can only trade the small steps along the way. Set the required position value at the end, average backwards under the *offered* odds, and bet half the difference between the next two values.",
+  "verify": "verify/bet-12-hedging-the-series.py"
+}

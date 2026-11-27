@@ -1,0 +1,20 @@
+{
+  "id": "comb-06-two-badges-right",
+  "title": "Exactly two badges right",
+  "category": "combinatorics",
+  "template": "inclusion-exclusion",
+  "difficulty": 2,
+  "statement": "Six visitors hand in their badges at a front desk. When they leave, the badges are handed back at random, one per visitor.\n\nIn how many of the \\(6!\\) possible ways do exactly two visitors get their own badge back?",
+  "hints": [
+    "First decide who the two lucky visitors are. What must be true of the other four?",
+    "The other four must *all* get a wrong badge. You need the number of permutations of 4 objects with no fixed point.",
+    "Derangements of 4: \\(4!\\left(1 - 1 + \\tfrac12 - \\tfrac16 + \\tfrac1{24}\\right) = 9\\). Multiply by \\(\\binom{6}{2}\\)."
+  ],
+  "answer": {
+    "text": "\\(\\binom{6}{2} \\cdot 9 = 135\\)",
+    "value": 135
+  },
+  "solution": "Choose the two visitors who get their own badge: \\(\\binom{6}{2} = 15\\) ways.\n\nThe remaining four must all receive a wrong badge. The number of permutations of 4 objects with no fixed point follows from inclusion-exclusion over the set of fixed points:\n\n\\[ D_4 = 4! - \\binom41 3! + \\binom42 2! - \\binom43 1! + \\binom44 0! = 24 - 24 + 12 - 4 + 1 = 9. \\]\n\nTotal: \\(15 \\times 9 = 135\\).",
+  "cue": "'Exactly \\(k\\) in the right place' splits into choosing the \\(k\\) and forcing *none* of the rest. 'None in the right place' is a derangement count, which is inclusion-exclusion.",
+  "verify": "verify/comb-06-two-badges-right.py"
+}

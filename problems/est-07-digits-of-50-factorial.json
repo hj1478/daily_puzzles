@@ -1,0 +1,22 @@
+{
+  "id": "est-07-digits-of-50-factorial",
+  "title": "Digits of 50 factorial",
+  "category": "estimation",
+  "template": "stirling",
+  "difficulty": 2,
+  "statement": "How many decimal digits does \\(50!\\) have? No calculator; you may use \\(\\log_{10} e \\approx 0.434\\) and \\(\\log_{10} 2 \\approx 0.301\\).",
+  "hints": [
+    "The number of digits of \\(N\\) is \\(\\lfloor \\log_{10} N \\rfloor + 1\\). You need \\(\\log_{10} 50!\\) to within about half a unit.",
+    "Stirling: \\(n! \\approx \\sqrt{2\\pi n}\\,(n/e)^n\\). Take \\(\\log_{10}\\) of both factors.",
+    "\\(50 \\log_{10}(50/e) = 50(1.699 - 0.434) = 63.2\\), and \\(\\tfrac12 \\log_{10}(100\\pi) \\approx 1.25\\)."
+  ],
+  "answer": {
+    "text": "65 digits (\\(\\log_{10} 50! \\approx 64.5\\); in fact \\(50! \\approx 3.04 \\times 10^{64}\\)).",
+    "value": 65,
+    "estimate": 65,
+    "accept": 0.02
+  },
+  "solution": "Stirling's formula says \\(n! \\approx \\sqrt{2\\pi n}\\,(n/e)^n\\), so\n\n\\[ \\log_{10} 50! \\approx 50 \\log_{10}\\frac{50}{e} + \\tfrac12 \\log_{10}(100\\pi). \\]\n\n\\(\\log_{10} 50 = 2 - \\log_{10} 2 = 1.699\\), so the first term is \\(50 \\times (1.699 - 0.434) = 63.2\\).\n\n\\(\\log_{10}(100\\pi) = 2 + \\log_{10} 3.14 \\approx 2.50\\), so the second term is \\(1.25\\).\n\nTotal \\(\\approx 64.5\\), which means \\(50! \\approx 10^{64.5} \\approx 3 \\times 10^{64}\\): a 65-digit number.\n\nNote that the \\(\\sqrt{2\\pi n}\\) factor matters here. Dropping it gives 63.2 and the wrong digit count.",
+  "cue": "A factorial or a binomial coefficient with large arguments has to be turned into an order of magnitude. Stirling: \\(n! \\approx \\sqrt{2\\pi n}(n/e)^n\\), handled through logarithms.",
+  "verify": "verify/est-07-digits-of-50-factorial.py"
+}

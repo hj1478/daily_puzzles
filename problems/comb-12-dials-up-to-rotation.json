@@ -1,0 +1,20 @@
+{
+  "id": "comb-12-dials-up-to-rotation",
+  "title": "Dials up to rotation",
+  "category": "combinatorics",
+  "template": "burnside",
+  "difficulty": 3,
+  "statement": "A circular dial has 8 equally spaced slots, and each slot holds a red or a blue marker. Two dials count as the same if one can be rotated to look like the other. Flipping the dial over is not allowed.\n\nHow many different dials are there?",
+  "hints": [
+    "Dividing \\(2^8\\) by 8 does not work: \\(256/8 = 32\\) is not the answer, because some colourings look the same after a rotation and so are not counted 8 times.",
+    "The number of distinct patterns equals the average, over the 8 rotations, of the number of colourings that the rotation leaves unchanged.",
+    "A rotation by \\(k\\) slots leaves a colouring unchanged when it is constant on each cycle of the rotation, and there are \\(\\gcd(k, 8)\\) cycles. Average \\(2^{\\gcd(k, 8)}\\) over \\(k = 0, \\dots, 7\\)."
+  ],
+  "answer": {
+    "text": "\\(\\tfrac18\\left(2^8 + 2 + 4 + 2 + 16 + 2 + 4 + 2\\right) = \\tfrac{288}{8} = 36\\)",
+    "value": 36
+  },
+  "solution": "By Burnside's lemma, the number of patterns up to rotation is the average number of colourings fixed by a rotation.\n\nRotation by \\(k\\) slots splits the 8 slots into \\(\\gcd(k, 8)\\) cycles, and a colouring is fixed exactly when each cycle is one colour, giving \\(2^{\\gcd(k,8)}\\) fixed colourings.\n\nFor \\(k = 0, 1, \\dots, 7\\) the values of \\(\\gcd(k, 8)\\) are \\(8, 1, 2, 1, 4, 1, 2, 1\\), so the fixed counts are \\(256, 2, 4, 2, 16, 2, 4, 2\\), which sum to 288.\n\n\\(288 / 8 = 36\\) dials.",
+  "cue": "Arrangements are counted 'up to rotation' or another symmetry, and some arrangements are themselves symmetric, so plain division fails. Average the fixed-point counts over the symmetry group.",
+  "verify": "verify/comb-12-dials-up-to-rotation.py"
+}

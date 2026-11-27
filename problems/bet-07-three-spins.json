@@ -1,0 +1,20 @@
+{
+  "id": "bet-07-three-spins",
+  "title": "Three spins of the wheel",
+  "category": "betting",
+  "template": "backward-induction",
+  "difficulty": 2,
+  "statement": "A wheel pays a uniformly random amount between $0 and $100. You may spin up to three times. After each spin you either take that amount and stop, or give it up and spin again; after the third spin you must take what you get.\n\nYou are risk neutral. What is the game worth under the best strategy?",
+  "hints": [
+    "Start from the last spin and work backwards. What is a single spin worth?",
+    "With one spin left the game is worth 50. So with two spins left you keep the first of them only if it beats 50. What is that two-spin game worth?",
+    "Two spins are worth \\(\\tfrac12(75) + \\tfrac12(50) = 62.5\\). With three spins, keep the first only above \\(62.5\\): \\(0.375 \\times 81.25 + 0.625 \\times 62.5\\)."
+  ],
+  "answer": {
+    "text": "\\(\\$69.53\\) (exactly \\(2225/32\\)). Keep the first spin above \\(\\$62.50\\), the second above \\(\\$50\\).",
+    "value": "2225/32"
+  },
+  "solution": "Let \\(V_k\\) be the value with \\(k\\) spins remaining. If you hold an amount \\(x\\) and have \\(k\\) spins left after it, you keep \\(x\\) exactly when \\(x > V_k\\). So \\(V_{k+1} = E[\\max(U, V_k)]\\) with \\(U\\) uniform on \\([0, 100]\\).\n\n\\(V_1 = 50\\).\n\n\\(V_2\\): keep the spin if it exceeds 50 (probability \\(\\tfrac12\\), average 75), otherwise spin again for 50. \\(V_2 = \\tfrac12(75) + \\tfrac12(50) = 62.5\\).\n\n\\(V_3\\): keep the spin if it exceeds \\(62.5\\) (probability \\(0.375\\), average \\(81.25\\)), otherwise continue for \\(62.5\\). \\(V_3 = 0.375(81.25) + 0.625(62.5) = 69.53\\).",
+  "cue": "A fixed number of take-it-or-continue chances. Solve from the last chance backwards; at each stage the threshold for stopping is the value of continuing.",
+  "verify": "verify/bet-07-three-spins.py"
+}
