@@ -3,7 +3,7 @@
 // moves on. Sessions are saved in localStorage and included in the export.
 
 import { h, rich, fmtClock } from '../render.js';
-import { TYPES, LEVELS, generate, isCorrect } from '../mentalmath.js';
+import { TYPES, LEVELS, generate, isCorrect, typeWeights } from '../mentalmath.js';
 import { getState, addDrill, setDrillSettings, today } from '../store.js';
 
 const DURATIONS = [60, 120, 300];
@@ -16,6 +16,7 @@ function defaults() {
     seconds: DURATIONS.includes(s.seconds) ? s.seconds : 120,
     level: [1, 2, 3].includes(s.level) ? s.level : 2,
     types: Array.isArray(s.types) && s.types.some((t) => TYPES[t]) ? s.types.filter((t) => TYPES[t]) : Object.keys(TYPES),
+    favourWeak: s.favourWeak === true,
   };
 }
 
@@ -42,15 +43,34 @@ export function mentalMathView() {
       return h('label.check', box, ` ${label}`);
     });
     const msg = h('span.muted.small', { role: 'status' });
+    const favour = h('input', { type: 'checkbox', id: 'mm-favour' });
+    favour.checked = cfg.favourWeak;
+    const mix = h('p.muted.small', { 'data-role': 'mm-mix' });
+    const chosen = () => boxes.map((b) => b.querySelector('input')).filter((b) => b.checked).map((b) => b.value);
+
+    // Show what the setting will actually do before the drill starts.
+    const paintMix = () => {
+      const types = chosen();
+      if (!favour.checked || types.length < 2) {
+        mix.textContent = favour.checked ? 'Tick two or more kinds for this to have an effect.' : 'Every ticked kind is equally likely.';
+        return;
+      }
+      const w = typeWeights(getState().drills, types, Number(level.value));
+      const parts = Object.entries(w).sort((a, b) => b[1] - a[1]).map(([t, v]) => `${TYPES[t]} ${Math.round(v * 100)}%`);
+      mix.textContent = `Mix at level ${level.value}: ${parts.join(', ')}. ` +
+        'From your accuracy at this level; a kind you have not tried yet counts as weak.';
+    };
+    for (const el of [favour, level, ...boxes.map((b) => b.querySelector('input'))]) el.addEventListener('change', paintMix);
+    paintMix();
 
     const start = (e) => {
       e.preventDefault();
-      const types = boxes.map((b) => b.querySelector('input')).filter((b) => b.checked).map((b) => b.value);
+      const types = chosen();
       if (!types.length) {
         msg.textContent = 'Choose at least one kind of question.';
         return;
       }
-      const settings = { seconds: Number(duration.value), level: Number(level.value), types };
+      const settings = { seconds: Number(duration.value), level: Number(level.value), types, favourWeak: favour.checked };
       setDrillSettings(settings);
       showDrill(settings);
     };
@@ -63,6 +83,7 @@ export function mentalMathView() {
           h('label.filter', { for: 'mm-duration' }, 'Length', duration),
           h('label.filter', { for: 'mm-level' }, 'Level', level)),
         h('fieldset.mm-types', h('legend', 'Questions'), boxes),
+        h('div.mm-favour', h('label.check', { for: 'mm-favour' }, favour, ' Favour my weakest kinds'), mix),
         h('div.row', h('button.btn.primary', { type: 'submit', 'data-action': 'mm-start' }, 'Start'), msg)),
       h('p.muted.small', 'Answers may be decimals or fractions (19/12). Estimates accept anything within the stated margin.'),
       history());
@@ -103,6 +124,8 @@ export function mentalMathView() {
     const endAt = started + settings.seconds * 1000;
     const log = [];
     let current = null;
+    // Fixed at the start of the drill, from sessions before this one.
+    const weights = settings.favourWeak ? typeWeights(getState().drills, settings.types, settings.level) : null;
 
     const clock = h('span.clock', { role: 'timer' }, fmtClock(settings.seconds));
     const score = h('span.muted', { 'data-role': 'mm-score' });
@@ -117,7 +140,7 @@ export function mentalMathView() {
 
     const next = () => {
       let q;
-      do q = generate(Math.random, settings.types, settings.level); while (current && q.text === current.text);
+      do q = generate(Math.random, settings.types, settings.level, weights); while (current && q.text === current.text);
       current = q;
       prompt.replaceChildren(rich(q.text, 'prose'));
       input.value = '';
@@ -147,7 +170,7 @@ export function mentalMathView() {
       }
       const record = {
         at: new Date().toISOString(), day: today(), seconds: settings.seconds, elapsed, level: settings.level,
-        types: settings.types, asked: log.length, correct: log.filter((l) => l.ok).length, byType,
+        types: settings.types, favourWeak: !!settings.favourWeak, asked: log.length, correct: log.filter((l) => l.ok).length, byType,
       };
       if (record.asked) addDrill(record); // an abandoned drill with no answers is not a session
       showResults(record, log);

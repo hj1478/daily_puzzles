@@ -4,7 +4,7 @@
 //
 //   node tests/mentalmath.test.mjs
 
-import { TYPES, LEVELS, generate, isCorrect, dec } from '../js/mentalmath.js';
+import { TYPES, LEVELS, generate, isCorrect, dec, typeWeights } from '../js/mentalmath.js';
 
 const PER_CELL = 4000; // questions per (type, level)
 
@@ -151,6 +151,40 @@ for (let i = 0; i < 2000; i++) seenTypes.add(generate(mixed, Object.keys(TYPES),
 if (seenTypes.size !== Object.keys(TYPES).length) {
   failures++;
   console.log('FAIL  a mixed drill does not reach every type');
+}
+
+// ---- favouring weak kinds --------------------------------------------------------
+function expect(cond, what) {
+  if (!cond) {
+    failures++;
+    console.log(`FAIL  ${what}`);
+  }
+}
+{
+  const all = Object.keys(TYPES);
+  const sum = (w) => Object.values(w).reduce((a, b) => a + b, 0);
+  const none = typeWeights([], all, 2);
+  expect(Math.abs(sum(none) - 1) < 1e-12, 'weights sum to 1');
+  expect(all.every((t) => Math.abs(none[t] - 1 / all.length) < 1e-12), 'with no history every kind is equally likely');
+
+  const history = [
+    { level: 2, byType: { multiply: { asked: 40, correct: 40 }, fractions: { asked: 40, correct: 8 } } },
+    { level: 3, byType: { multiply: { asked: 50, correct: 0 } } },  // another level: must be ignored
+  ];
+  const w = typeWeights(history, ['multiply', 'fractions', 'percent'], 2);
+  expect(Math.abs(sum(w) - 1) < 1e-12, 'weights sum to 1 with history');
+  expect(w.fractions > w.percent && w.percent > w.multiply, 'weak kind > untried kind > strong kind');
+  expect(w.fractions / w.multiply > 2.5 && w.fractions / w.multiply < 4.01, 'weakest is favoured by between 2.5x and 4x');
+  expect(Object.keys(typeWeights(history, ['multiply'], 2)).length === 1, 'unticked kinds get no weight');
+
+  const rand = mulberry32(7);
+  const counts = { multiply: 0, fractions: 0, percent: 0 };
+  const N = 30000;
+  for (let i = 0; i < N; i++) counts[generate(rand, Object.keys(counts), 2, w).type]++;
+  expect(Object.keys(counts).every((t) => Math.abs(counts[t] / N - w[t]) < 0.01),
+    `questions are drawn in proportion to the weights (${JSON.stringify(counts)})`);
+  const only = generate(rand, ['multiply', 'fractions'], 2, { multiply: 0, fractions: 1 });
+  expect(only.type === 'fractions', 'a kind with zero weight is not drawn');
 }
 
 console.log(`${checked} questions checked across ${Object.keys(perCell).length} type/level cells, ` +

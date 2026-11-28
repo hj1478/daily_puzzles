@@ -274,10 +274,53 @@ function estimate(r, level) {
 
 const GENERATORS = { addsub, multiply, divide, fractions, percent, powers, estimate };
 
-/** One question of a random type from `types`, at level 1, 2 or 3. `rand` returns a number in [0, 1). */
-export function generate(rand, types, level) {
+/**
+ * How often each kind should come up when favouring weak kinds, as weights that
+ * sum to 1. Based on accuracy in past sessions at the same level:
+ *   weight = 1 + 3 * (1 - accuracy),  accuracy = (correct + 1) / (asked + 2)
+ * The +1/+2 keeps a kind with little history near the middle, so a kind you
+ * have never tried counts as weak (accuracy 0.5) rather than perfect. The
+ * weakest kind comes up at most about four times as often as the strongest.
+ */
+export function typeWeights(drills, types, level) {
   const list = types.filter((t) => GENERATORS[t]);
-  const type = pick(rand, list.length ? list : Object.keys(GENERATORS));
+  const tally = Object.fromEntries(list.map((t) => [t, { asked: 0, correct: 0 }]));
+  for (const d of drills) {
+    if (d.level !== level) continue;
+    for (const [t, v] of Object.entries(d.byType || {})) {
+      if (!tally[t]) continue;
+      tally[t].asked += v.asked;
+      tally[t].correct += v.correct;
+    }
+  }
+  const raw = list.map((t) => 1 + 3 * (1 - (tally[t].correct + 1) / (tally[t].asked + 2)));
+  const total = raw.reduce((a, b) => a + b, 0);
+  return Object.fromEntries(list.map((t, i) => [t, raw[i] / total]));
+}
+
+/**
+ * One question of a random type from `types`, at level 1, 2 or 3. `rand` returns a
+ * number in [0, 1). With `weights` (type -> weight) kinds are drawn in proportion
+ * to their weight; without it every kind is equally likely.
+ */
+export function generate(rand, types, level, weights = null) {
+  const all = types.filter((t) => GENERATORS[t]);
+  const list = all.length ? all : Object.keys(GENERATORS);
+  let type = list[list.length - 1];
+  if (weights) {
+    const total = list.reduce((s, t) => s + (weights[t] || 0), 0);
+    let x = rand() * total;
+    for (const t of list) {
+      x -= weights[t] || 0;
+      if (x < 0) {
+        type = t;
+        break;
+      }
+    }
+    if (!(total > 0)) type = pick(rand, list);
+  } else {
+    type = pick(rand, list);
+  }
   return GENERATORS[type](rand, level);
 }
 

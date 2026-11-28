@@ -412,6 +412,36 @@ async function main() {
   check('history survives a reload and remembers settings',
     (await page2.textContent('[data-role=mm-history]')).includes('50%') && (await page2.inputValue('#mm-level')) === '1');
   await shot(page2, '13-mentalmath');
+  // Favour my weakest kinds: off by default, remembered once switched on.
+  check('favouring weak kinds is off by default', !(await page2.isChecked('#mm-favour')) &&
+    (await page2.textContent('[data-role=mm-mix]')).includes('equally likely'));
+  await page2.evaluate(async () => {
+    const { addDrill } = await import('./js/store.js');
+    addDrill({ at: '2026-03-01T10:00:00.000Z', day: '2026-03-01', seconds: 120, elapsed: 120, level: 1, types: ['multiply', 'fractions'],
+      asked: 60, correct: 34, byType: { multiply: { asked: 30, correct: 30 }, fractions: { asked: 30, correct: 4 } } });
+  });
+  await page2.reload();
+  await page2.waitForSelector('.mm-setup');
+  await page2.locator('.mm-types input[value=fractions]').check();
+  await page2.check('#mm-favour');
+  const mixText = await page2.textContent('[data-role=mm-mix]');
+  const share = (name) => Number((new RegExp(`${name} (\\d+)%`).exec(mixText) || [])[1]);
+  check('the mix shown favours the weak kind', share('Fractions') > 65 && share('Multiply') < 35 && share('Fractions') + share('Multiply') === 100, mixText);
+  await page2.click('[data-action=mm-start]');
+  await page2.waitForSelector('[data-role=mm-question] .katex');
+  const kindsSeen = { fractions: 0, multiply: 0 };
+  for (let i = 0; i < 60; i++) {
+    const texSrc = await page2.locator('[data-role=mm-question] annotation').first().textContent();
+    kindsSeen[texSrc.includes('dfrac') ? 'fractions' : 'multiply']++;
+    await page2.press('#mm-answer', 'Enter');
+  }
+  check('the drill draws the weak kind more often', kindsSeen.fractions > kindsSeen.multiply + 10, JSON.stringify(kindsSeen));
+  await page2.click('[data-action=mm-end]');
+  await page2.click('[data-action=mm-setup]');
+  check('the setting is remembered', await page2.isChecked('#mm-favour'));
+  await page2.uncheck('#mm-favour');
+  await page2.locator('.mm-types input[value=fractions]').uncheck();
+
   // The drill ends by itself when time runs out.
   await page2.clock.install();
   await page2.click('[data-action=mm-start]');

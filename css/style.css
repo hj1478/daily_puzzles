@@ -310,3 +310,5 @@ pre { white-space: pre-wrap; font-size: 0.8rem; }
 .mm-misses li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.5rem 0.85rem; }
 .mm-misses .prose { flex: 1 1 12rem; }
 .prose.inline, .prose.inline p { display: inline; }
+.mm-favour { margin: 0 0 1rem; }
+.mm-favour p { margin: 0.2rem 0 0; }

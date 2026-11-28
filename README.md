@@ -182,7 +182,9 @@ The **Mental math** page is a timed drill (1, 2 or 5 minutes) over generated que
 subtract, multiply, divide, fractions, percentages, squares and roots, and estimates, at three
 levels. Questions are generated in the browser by `js/mentalmath.js`, so there is no fixed list to
 memorise. Sessions are saved in localStorage and included in the export; the page shows recent
-sessions and your accuracy by kind of question, weakest first. Drills are separate from the daily
+sessions and your accuracy by kind of question, weakest first. With **Favour my weakest kinds**
+ticked (off by default), kinds are drawn in proportion to `1 + 3 × (1 − accuracy)` at the chosen
+level, and the setup page shows the resulting mix before you start. Drills are separate from the daily
 set, the stats page and the streak.
 
 Because the questions are generated, there is no script per answer. Instead CI runs
