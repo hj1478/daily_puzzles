@@ -11,6 +11,8 @@ const blank = () => ({
   daily: {},                          // day -> [id, id, id], frozen the first time the day is opened
   corrections: { entries: {}, offsets: {} }, // index fixes made in the UI
   external: {},                       // id -> {status, note, at} for puzzles on other sites
+  drills: [],                         // mental-math sessions
+  drillSettings: null,                // last length, level and question kinds chosen
 });
 
 function normalize(s) {
@@ -26,6 +28,8 @@ function normalize(s) {
       offsets: (s.corrections && s.corrections.offsets) || {},
     },
     external: s.external && typeof s.external === 'object' ? s.external : {},
+    drills: Array.isArray(s.drills) ? s.drills.filter((d) => d && d.at && Number.isFinite(d.asked)) : [],
+    drillSettings: s.drillSettings && typeof s.drillSettings === 'object' ? s.drillSettings : null,
   };
 }
 
@@ -173,6 +177,18 @@ export function setExternal(id, { status, note }) {
   save();
 }
 
+// ---- mental-math sessions ----------------------------------------------------
+
+export function addDrill(record) {
+  state.drills = [...state.drills, record].slice(-500);
+  save();
+}
+
+export function setDrillSettings(settings) {
+  state.drillSettings = settings;
+  save();
+}
+
 // ---- export / import -------------------------------------------------------
 
 export function exportData() {
@@ -202,6 +218,10 @@ export function importData(obj, mode) {
     state.daily = { ...inc.daily, ...state.daily };
     state.corrections.entries = { ...state.corrections.entries, ...inc.corrections.entries };
     state.corrections.offsets = { ...state.corrections.offsets, ...inc.corrections.offsets };
+    const drillSeen = new Set(state.drills.map((d) => d.at));
+    state.drills = [...state.drills, ...inc.drills.filter((d) => !drillSeen.has(d.at))]
+      .sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0)).slice(-500);
+    if (!state.drillSettings) state.drillSettings = inc.drillSettings;
     for (const [id, rec] of Object.entries(inc.external)) {
       if (!state.external[id] || (rec.at || '') > (state.external[id].at || '')) state.external[id] = rec;
     }

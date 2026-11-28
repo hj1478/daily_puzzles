@@ -176,6 +176,24 @@ Corrections are stored in localStorage and included in the export. To fold them 
 python tools/apply_corrections.py daily-puzzles-2026-03-02.json
 ```
 
+## Mental math
+
+The **Mental math** page is a timed drill (1, 2 or 5 minutes) over generated questions: add and
+subtract, multiply, divide, fractions, percentages, squares and roots, and estimates, at three
+levels. Questions are generated in the browser by `js/mentalmath.js`, so there is no fixed list to
+memorise. Sessions are saved in localStorage and included in the export; the page shows recent
+sessions and your accuracy by kind of question, weakest first. Drills are separate from the daily
+set, the stats page and the streak.
+
+Because the questions are generated, there is no script per answer. Instead CI runs
+
+```bash
+node tests/mentalmath.test.mjs
+```
+
+which generates 4,000 questions for each kind and level and recomputes every answer with exact
+rational arithmetic.
+
 ## Jane Street puzzles
 
 The **Jane Street** page lists every puzzle in their archive, with links to the puzzle and its

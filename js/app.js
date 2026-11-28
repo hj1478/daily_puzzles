@@ -2,6 +2,7 @@ import { loadData } from './data.js';
 import { h } from './render.js';
 import { todayView, browseView, statsView, booksView, resourcesView, dataView } from './views/pages.js';
 import { externalView } from './views/external.js';
+import { mentalMathView } from './views/mentalmath.js';
 import { problemView } from './views/problem.js';
 
 const routes = {
@@ -9,6 +10,7 @@ const routes = {
   browse: browseView,
   stats: statsView,
   books: booksView,
+  mentalmath: mentalMathView,
   janestreet: () => externalView('Jane Street'),
   resources: resourcesView,
   data: dataView,

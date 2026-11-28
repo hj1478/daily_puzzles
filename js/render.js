@@ -10,7 +10,7 @@ export function h(tag, attrs, ...children) {
   const [name, ...classes] = tag.split('.');
   const el = document.createElement(name || 'div');
   if (classes.length) el.className = classes.join(' ');
-  if (attrs && (attrs instanceof Node || typeof attrs !== 'object' || Array.isArray(attrs))) {
+  if (attrs !== null && attrs !== undefined && (attrs instanceof Node || typeof attrs !== 'object' || Array.isArray(attrs))) {
     children.unshift(attrs);
     attrs = null;
   }

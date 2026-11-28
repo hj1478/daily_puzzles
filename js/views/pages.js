@@ -341,7 +341,7 @@ export function dataView() {
   const el = h('div.page',
     h('header.page-head', h('h1', 'Data'),
       h('p.muted', "Your progress is stored in this browser's localStorage and nowhere else. Export it to back it up or move it to another browser.")),
-    h('p', `${plural(s.attempts.length, 'attempt')}, ${plural(Object.keys(s.srs).length, 'problem')} in review, ${plural(nCorr, 'index correction')}, ${plural(Object.keys(s.external).length, 'Jane Street record')}.`),
+    h('p', `${plural(s.attempts.length, 'attempt')}, ${plural(Object.keys(s.srs).length, 'problem')} in review, ${plural(nCorr, 'index correction')}, ${plural(Object.keys(s.external).length, 'Jane Street record')}, ${plural(s.drills.length, 'mental-math session')}.`),
     h('section', h('h2', 'Export'),
       h('p.muted', 'One JSON file with your attempts, notes, review schedule and index corrections.'),
       h('button.btn.primary', { type: 'button', 'data-action': 'export', onclick: doExport }, 'Download export')),

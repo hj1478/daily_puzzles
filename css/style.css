@@ -291,3 +291,22 @@ pre { white-space: pre-wrap; font-size: 0.8rem; }
 .ext-mine { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.45rem; }
 .ext-mine select { padding: 0.3rem 0.4rem; font-size: 0.9rem; }
 .ext-mine input[type="text"] { flex: 1 1 14rem; padding: 0.3rem 0.5rem; font-size: 0.9rem; }
+
+/* ---- mental math ---- */
+.mm-types { border: 1px solid var(--line); border-radius: var(--radius); margin: 1rem 0; padding: 0.6rem 0.9rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+.mm-types legend { font-size: 0.9rem; color: var(--muted); padding: 0 0.3rem; }
+.check { color: var(--ink); font-size: 0.95rem; white-space: nowrap; }
+.mm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.mm-form { display: grid; gap: 1rem; justify-items: center; margin: 2.5rem 0 1rem; }
+.mm-question { min-height: 5rem; display: grid; place-items: center; text-align: center; }
+.mm-question .prose { font-size: 1.9rem; line-height: 1.4; }
+.mm-form input[type="text"] { width: min(100%, 16rem); font-size: 1.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.mm-feedback { text-align: center; min-height: 1.5rem; color: var(--muted); }
+.mm-feedback::before { content: ""; display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; margin-right: 0.4rem; }
+.mm-feedback:empty::before { display: none; }
+.mm-feedback.ok::before { background: var(--good); }
+.mm-feedback.no::before { background: var(--critical); }
+.mm-misses { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.mm-misses li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.5rem 0.85rem; }
+.mm-misses .prose { flex: 1 1 12rem; }
+.prose.inline, .prose.inline p { display: inline; }

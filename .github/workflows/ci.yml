@@ -35,6 +35,9 @@ jobs:
       - name: Verify every numeric answer
         run: python tools/verify.py
 
+      - name: Check the mental-math generator
+        run: node tests/mentalmath.test.mjs
+
       - name: Build site
         run: python tools/build.py --site _site
 

@@ -374,6 +374,52 @@ async function main() {
     (await page2.$$eval('tbody tr td:last-child', (tds) => tds.every((td) => td.textContent.includes('hidden')))));
   await shot(page2, '09-browse');
 
+  // --------------------------------------------------------------- mental math
+  console.log('Mental math drill');
+  await go(page2, D0, '#/mentalmath');
+  await page2.selectOption('#mm-level', '1');
+  for (const box of await page2.locator('.mm-types input').all()) await box.uncheck();
+  await page2.click('[data-action=mm-start]');
+  check('needs at least one kind of question', (await page2.locator('[data-role=mm-question]').count()) === 0);
+  await page2.locator('.mm-types input[value=multiply]').check();
+  await page2.click('[data-action=mm-start]');
+  await page2.waitForSelector('[data-role=mm-question] .katex');
+  const readProduct = async () => {
+    const texSrc = await page2.locator('[data-role=mm-question] annotation').first().textContent();
+    const m = /^(\d+) \\times (\d+)$/.exec(texSrc.trim());
+    return m ? Number(m[1]) * Number(m[2]) : null;
+  };
+  const p1 = await readProduct();
+  check('question is a level-1 product', p1 !== null);
+  await page2.fill('#mm-answer', String(p1));
+  await page2.press('#mm-answer', 'Enter');
+  check('a right answer is marked correct', (await page2.textContent('.mm-feedback')).includes('Correct'));
+  const p2 = await readProduct();
+  await page2.fill('#mm-answer', String(p2 + 1));
+  await page2.press('#mm-answer', 'Enter');
+  check('a wrong answer shows the right one', (await page2.textContent('.mm-feedback')).includes(String(p2)));
+  check('score counts both', (await page2.textContent('[data-role=mm-score]')) === '1 correct · 1 wrong');
+  const clockA = await page2.textContent('.mm-bar .clock');
+  await page2.waitForTimeout(1300);
+  check('drill clock counts down', (await page2.textContent('.mm-bar .clock')) !== clockA);
+  await page2.click('[data-action=mm-end]');
+  check('result summarises the session', (await page2.textContent('[data-role=mm-result]')).includes('1 correct out of 2'));
+  check('missed question listed with its answer', (await page2.textContent('.mm-misses')).includes(String(p2)));
+  const drillState = await page2.evaluate(async () => (await import('./js/store.js')).exportData());
+  check('session saved and included in the export', drillState.drills.length === 1 && drillState.drills[0].byType.multiply.asked === 2);
+  await page2.reload();
+  await page2.waitForSelector('[data-role=mm-history]');
+  check('history survives a reload and remembers settings',
+    (await page2.textContent('[data-role=mm-history]')).includes('50%') && (await page2.inputValue('#mm-level')) === '1');
+  await shot(page2, '13-mentalmath');
+  // The drill ends by itself when time runs out.
+  await page2.clock.install();
+  await page2.click('[data-action=mm-start]');
+  await page2.waitForSelector('[data-role=mm-question] .katex');
+  await page2.clock.fastForward(121_000);
+  await page2.waitForSelector('[data-role=mm-result]');
+  check('drill ends when the time is up', true);
+
   // --------------------------------------------------------------- Jane Street
   console.log('Jane Street section');
   await go(page2, D0, '#/janestreet');
