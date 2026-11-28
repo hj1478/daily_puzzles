@@ -181,6 +181,38 @@ def validate_book(path: Path, seen: set[str]) -> None:
             err(we, f"problem must be a short label of at most {MAX_PROBLEM_LABEL_CHARS} characters")
 
 
+EXTERNAL_KEYS = {"source", "title", "home_url", "fetched", "entries"}
+EXTERNAL_ENTRY_KEYS = {"id", "date", "title", "puzzle_url", "solution_url"}
+
+
+def validate_external(path: Path, seen: set[str]) -> None:
+    """External listings are links only: a date, a title and URLs, nothing else."""
+    w = f"external/{path.name}"
+    try:
+        x = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        err(w, f"invalid JSON: {e}")
+        return
+    if set(x) != EXTERNAL_KEYS:
+        err(w, f"keys must be exactly {sorted(EXTERNAL_KEYS)}")
+        return
+    for i, e in enumerate(x["entries"]):
+        we = f"{w} entry {i} ({e.get('id', '?')})"
+        if set(e) != EXTERNAL_ENTRY_KEYS:
+            err(we, f"keys must be exactly {sorted(EXTERNAL_ENTRY_KEYS)} (links only, no puzzle text)")
+            continue
+        if e["id"] in seen:
+            err(we, "duplicate id")
+        seen.add(e["id"])
+        if not re.fullmatch(r"\d{4}-\d{2}", str(e["date"])):
+            err(we, "date must be YYYY-MM")
+        if not isinstance(e["title"], str) or not (0 < len(e["title"]) <= 120):
+            err(we, "title must be a short string")
+        for k in ("puzzle_url", "solution_url"):
+            if not (e[k] is None and k == "solution_url") and not str(e[k]).startswith("https://"):
+                err(we, f"{k} must be an https URL")
+
+
 def main(argv: list[str]) -> int:
     seen: set[str] = set()
     problems = []
@@ -190,6 +222,8 @@ def main(argv: list[str]) -> int:
             problems.append(p)
     for f in sorted((ROOT / "index").glob("*.json")):
         validate_book(f, seen)
+    for f in sorted((ROOT / "external").glob("*.json")):
+        validate_external(f, seen)
 
     used = {p["verify"] for p in problems if p.get("verify")}
     for f in sorted((ROOT / "verify").glob("*.py")):

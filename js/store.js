@@ -10,6 +10,7 @@ const blank = () => ({
   srs: {},                            // id -> {stage: 1|2, due: 'YYYY-MM-DD'}
   daily: {},                          // day -> [id, id, id], frozen the first time the day is opened
   corrections: { entries: {}, offsets: {} }, // index fixes made in the UI
+  external: {},                       // id -> {status, note, at} for puzzles on other sites
 });
 
 function normalize(s) {
@@ -24,6 +25,7 @@ function normalize(s) {
       entries: (s.corrections && s.corrections.entries) || {},
       offsets: (s.corrections && s.corrections.offsets) || {},
     },
+    external: s.external && typeof s.external === 'object' ? s.external : {},
   };
 }
 
@@ -159,6 +161,18 @@ export function setOffsetCorrection(book, offset) {
   save();
 }
 
+// ---- puzzles on other sites -------------------------------------------------
+
+export const EXTERNAL_STATUS = { solved: 'Solved', tried: 'Tried, not solved', skipped: 'Skipped' };
+
+export const externalRecord = (id) => state.external[id] || null;
+
+export function setExternal(id, { status, note }) {
+  if (!status && !note) delete state.external[id];
+  else state.external[id] = { status: status || '', note: note || '', at: new Date().toISOString() };
+  save();
+}
+
 // ---- export / import -------------------------------------------------------
 
 export function exportData() {
@@ -188,6 +202,9 @@ export function importData(obj, mode) {
     state.daily = { ...inc.daily, ...state.daily };
     state.corrections.entries = { ...state.corrections.entries, ...inc.corrections.entries };
     state.corrections.offsets = { ...state.corrections.offsets, ...inc.corrections.offsets };
+    for (const [id, rec] of Object.entries(inc.external)) {
+      if (!state.external[id] || (rec.at || '') > (state.external[id].at || '')) state.external[id] = rec;
+    }
   }
   save();
   return { attempts: state.attempts.length };

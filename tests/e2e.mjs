@@ -374,6 +374,31 @@ async function main() {
     (await page2.$$eval('tbody tr td:last-child', (tds) => tds.every((td) => td.textContent.includes('hidden')))));
   await shot(page2, '09-browse');
 
+  // --------------------------------------------------------------- Jane Street
+  console.log('Jane Street section');
+  await go(page2, D0, '#/janestreet');
+  const extCount = await page2.locator('li.ext').count();
+  check('lists the archive (100+ puzzles)', extCount > 100, String(extCount));
+  const links = await page2.$$eval('li.ext a.ext-title', (as) => as.map((a) => a.href));
+  check('every puzzle links to janestreet.com', links.every((u) => u.startsWith('https://www.janestreet.com/puzzles/')));
+  const firstId = await page2.locator('li.ext').first().getAttribute('data-id');
+  await page2.locator('li.ext').first().locator('[data-role=status]').selectOption('solved');
+  await page2.locator('li.ext').first().locator('[data-role=note]').fill('the trick was parity');
+  await page2.locator('li.ext').first().locator('[data-role=note]').press('Tab');
+  await page2.reload();
+  await page2.waitForSelector('li.ext');
+  check('status and note persist', (await page2.locator(`li.ext[data-id="${firstId}"] [data-role=status]`).inputValue()) === 'solved' &&
+    (await page2.locator(`li.ext[data-id="${firstId}"] [data-role=note]`).inputValue()) === 'the trick was parity');
+  await page2.selectOption('[data-filter=status]', 'solved');
+  check('status filter works', (await page2.locator('li.ext').count()) === 1);
+  check('summary counts solved puzzles', (await page2.textContent('.page-head')).includes('1 solved'));
+  const exp2 = await page2.evaluate(async () => (await import('./js/store.js')).exportData());
+  check('export includes Jane Street status', exp2.external[firstId]?.status === 'solved');
+  await page2.selectOption('[data-filter=status]', '');
+  await shot(page2, '11-janestreet');
+  await go(page2, D0, '#/today');
+  check('Jane Street puzzles stay out of the daily set', (await dailyIds(page2)).every((i) => !i.startsWith('js-')));
+
   // Every field of every problem must render: no KaTeX errors, no stray delimiters.
   const renderReport = await page2.evaluate(async () => {
     const { richText } = await import('./js/render.js');

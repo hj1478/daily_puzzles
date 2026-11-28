@@ -176,6 +176,18 @@ Corrections are stored in localStorage and included in the export. To fold them 
 python tools/apply_corrections.py daily-puzzles-2026-03-02.json
 ```
 
+## Jane Street puzzles
+
+The **Jane Street** page lists every puzzle in their archive, with links to the puzzle and its
+solution on janestreet.com, and keeps your own status and note for each. The repo stores only that
+listing (`external/janestreet.json`: month, title, URLs). The puzzles themselves are Jane Street's
+and are not copied here; their pages cannot be embedded either, so each one opens in a new tab.
+These puzzles are separate from the daily set. To pick up new months:
+
+```bash
+python tools/fetch_janestreet.py
+```
+
 ## How the site behaves
 
 - **Daily set.** Three problems, a deterministic function of the date and of your record at the
@@ -210,6 +222,7 @@ storing the handle, permission checks, reading and rendering are the real code.
 problems/     one JSON file per original problem
 verify/       one Python script per problem; common.py has the helpers
 index/        one JSON file per indexed book (metadata only)
+external/     listings of puzzles on other sites (links only)
 templates.json  category and template vocabulary
 tools/        build, validate, verify, PDF guard, indexing helpers
 js/ css/      the site

@@ -31,6 +31,8 @@ def bundle(extra_index: list[Path]) -> dict:
     dump = dict(ensure_ascii=False, separators=(",", ":"))
     (data / "problems.json").write_text(json.dumps(problems, **dump), encoding="utf-8")
     (data / "books.json").write_text(json.dumps(books, **dump), encoding="utf-8")
+    external = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "external").glob("*.json"))]
+    (data / "external.json").write_text(json.dumps(external, **dump), encoding="utf-8")
     shutil.copyfile(ROOT / "templates.json", data / "templates.json")
     return {"problems": len(problems), "books": len(books),
             "book_entries": sum(len(b["entries"]) for b in books)}

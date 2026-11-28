@@ -6,6 +6,7 @@ import { getState } from './store.js';
 let problems = [];
 let books = [];
 let vocab = { categories: {}, templates: {} };
+let external = [];
 
 async function getJson(name) {
   const r = await fetch(`data/${name}.json`, { cache: 'no-cache' });
@@ -14,10 +15,12 @@ async function getJson(name) {
 }
 
 export async function loadData() {
-  [problems, books, vocab] = await Promise.all([getJson('problems'), getJson('books'), getJson('templates')]);
+  [problems, books, vocab, external] = await Promise.all(
+    [getJson('problems'), getJson('books'), getJson('templates'), getJson('external')]);
 }
 
 export const getBooks = () => books;
+export const getExternal = () => external;
 export const getBook = (id) => books.find((b) => b.book === id) || null;
 export const categoryName = (id) => vocab.categories[id] || id;
 export const templateName = (id) => vocab.templates[id] || id;

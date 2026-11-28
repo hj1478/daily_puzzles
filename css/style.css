@@ -280,3 +280,14 @@ pre { white-space: pre-wrap; font-size: 0.8rem; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+/* ---- puzzles on other sites ---- */
+.ext-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.ext { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem 0.85rem; }
+.ext[data-status="solved"] { background: transparent; }
+.ext-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.75rem; }
+.ext-date { width: 4.5rem; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.ext-title { font-weight: 600; flex: 1 1 12rem; }
+.ext-mine { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.45rem; }
+.ext-mine select { padding: 0.3rem 0.4rem; font-size: 0.9rem; }
+.ext-mine input[type="text"] { flex: 1 1 14rem; padding: 0.3rem 0.5rem; font-size: 0.9rem; }
